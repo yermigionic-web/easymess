@@ -89,6 +89,42 @@
     return a;
   }
 
+  function stampOf(date) {
+    const match = /^(\d{4})\.(\d{2})\.(\d{2})/.exec(date || "");
+    if (!match) return "'12 01 01";
+    return "'" + match[1].slice(2) + " " + match[2] + " " + match[3];
+  }
+
+  function viewfinder(stamp) {
+    const vf = el("div", "vf");
+    vf.setAttribute("aria-hidden", "true");
+    const rec = el("span", "vf-rec");
+    rec.append(el("i"), document.createTextNode("REC"));
+    vf.append(rec, el("span", "vf-date", stamp));
+    return vf;
+  }
+
+  function cassette() {
+    const box = el("div", "cassette");
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = [
+      '<svg viewBox="0 0 108 64">',
+      '<rect x="1" y="1" width="106" height="62" fill="#f4f4f6" stroke="#222"/>',
+      '<rect x="8" y="10" width="92" height="28" fill="#1c1c1c"/>',
+      '<circle cx="32" cy="24" r="9" fill="none" stroke="#d8d8d8" stroke-width="2"/>',
+      '<circle cx="76" cy="24" r="9" fill="none" stroke="#d8d8d8" stroke-width="2"/>',
+      '<circle cx="32" cy="24" r="2" fill="#d8d8d8"/>',
+      '<circle cx="76" cy="24" r="2" fill="#d8d8d8"/>',
+      '<path d="M41 24 H67" stroke="#888" stroke-width="2"/>',
+      '<rect x="24" y="44" width="60" height="10" fill="#fff" stroke="#222"/>',
+      '<text x="54" y="52" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#222">EASY MESS</text>',
+      "</svg>",
+    ].join("");
+    const note = el("span", null, "MIXTAPE '12");
+    box.append(note);
+    return box;
+  }
+
   function photoIcon() {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 64 64");
@@ -433,16 +469,18 @@
     diary.id = "panel-diary";
     const tape = el("div", "panel");
     tape.id = "panel-tape";
+    tape.append(cassette());
 
     H.posts.forEach(function (post, postIndex) {
       const card = el("article", "post-card");
       card.append(el("p", "post-date", post.date));
       card.append(el("h2", null, post.title));
       const print = el("div", "print");
+      print.append(el("i", "tape tape-l"), el("i", "tape tape-r"));
       const photo = el("div", "post-photo");
       photo.setAttribute("data-image", post.image);
-      photo.append(photoIcon());
-      print.append(photo);
+      photo.append(photoIcon(), viewfinder(stampOf(post.date)));
+      print.append(photo, el("p", "polaroid-cap", post.date.slice(0, 10)));
       card.append(print);
       const copy = el("div", "post-copy");
       post.lines.forEach(function (line, index) {
