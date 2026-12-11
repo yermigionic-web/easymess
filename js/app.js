@@ -89,28 +89,15 @@
     return a;
   }
 
-  function sketchSvg(n) {
+  function photoIcon() {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-    svg.setAttribute("viewBox", "0 0 320 240");
-    svg.setAttribute("class", "sketch");
+    svg.setAttribute("viewBox", "0 0 64 64");
+    svg.setAttribute("class", "ph-icon");
     svg.setAttribute("aria-hidden", "true");
-    const win = 18 + (n % 3) * 22;
-    const amp = 198 + (n % 2) * 20;
-    const mic = 118 + (n % 4) * 16;
     svg.innerHTML = [
-      '<rect width="320" height="240" fill="#ddd4c4"/>',
-      '<rect y="150" width="320" height="90" fill="#e0c15a"/>',
-      '<g stroke="rgba(90,60,0,.28)" stroke-width="1.5">',
-      '<path d="M0 168H320M0 192H320M0 216H320"/>',
-      '<path d="M40 150v90M80 150v90M120 150v90M160 150v90M200 150v90M240 150v90M280 150v90"/>',
-      "</g>",
-      '<rect x="' + win + '" y="22" width="78" height="58" fill="#cfc6b4" stroke="#8d8474"/>',
-      '<path d="M' + win + ' 22l39 30 39-30" fill="none" stroke="#8d8474"/>',
-      '<rect x="' + amp + '" y="98" width="72" height="54" fill="#2a2a2a" stroke="#555"/>',
-      '<circle cx="' + (amp + 22) + '" cy="130" r="7" fill="#444"/>',
-      '<circle cx="' + (amp + 48) + '" cy="130" r="7" fill="#6a3010"/>',
-      '<path d="M' + mic + ' 168c8-26 14-40 10-58" fill="none" stroke="#6a6458" stroke-width="2"/>',
-      '<rect x="' + (mic - 2) + '" y="100" width="22" height="14" fill="#3a3a3a"/>',
+      '<rect x="8" y="14" width="48" height="36" fill="none" stroke="#6a6a6a" stroke-width="1.5"/>',
+      '<circle cx="22" cy="26" r="4" fill="none" stroke="#6a6a6a" stroke-width="1.5"/>',
+      '<path d="M8 44 L22 32 L30 40 L40 26 L56 44" fill="none" stroke="#6a6a6a" stroke-width="1.5"/>',
     ].join("");
     return svg;
   }
@@ -454,7 +441,7 @@
       const print = el("div", "print");
       const photo = el("div", "post-photo");
       photo.setAttribute("data-image", post.image);
-      photo.append(sketchSvg(postIndex));
+      photo.append(photoIcon());
       print.append(photo);
       card.append(print);
       const copy = el("div", "post-copy");
@@ -462,7 +449,7 @@
         if (index) copy.append(document.createElement("br"));
         if (!line.length) return;
         line.forEach(function (part) {
-          if (part.m) copy.append(memberLink(part.m));
+          if (part.m) copy.append(memberLink(part.m, "@" + member(part.m).name));
           else copy.append(document.createTextNode(part.t));
         });
       });

@@ -18,20 +18,18 @@
     images/profiles/jae-one.jpg
     images/profiles/lil-kelly.jpg
     images/profiles/taphe-plus.jpg
-    images/profiles/jermaine.jpg
+    images/profiles/jary-mane.jpg
     images/profiles/sl00z.jpg
     images/profiles/kay-kayo.jpg
     images/profiles/m8bnot.jpg
       멤버 프로필. 블로그 스냅과 다른 2012년 사진.
     images/posts/01-mixtape.jpg
-    images/posts/02-seven.jpg
+    images/posts/02-kay-m8b.jpg
     images/posts/03-kelly.jpg
-    images/posts/04-m8bnot.jpg
-    images/posts/05-kaykayo.jpg
-    images/posts/06-jermaine.jpg
-    images/posts/07-taphe.jpg
-    images/posts/08-jaeone.jpg
-    images/posts/09-sl00z.jpg
+    images/posts/04-jary-mane.jpg
+    images/posts/05-taphe.jpg
+    images/posts/06-jae-one.jpg
+    images/posts/07-sl00z.jpg
       릴 켈리 블로그 포스트당 1장.
 
     로고는 저장소의 logo/ 를 그대로 쓴다.
@@ -46,10 +44,17 @@
   <div id="dim"></div>
   <div id="blackout"></div>
 
+  <div class="crops" aria-hidden="true">
+    <i class="crop tl"></i>
+    <i class="crop tr"></i>
+    <i class="crop bl"></i>
+    <i class="crop br"></i>
+  </div>
+
   <svg class="grain" aria-hidden="true">
     <filter id="xerox" x="0" y="0" width="100%" height="100%">
-      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
-      <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.16  0 0 0 0 0.02  0 0 0 0.7 0" in="n"/>
+      <feTurbulence type="fractalNoise" baseFrequency="0.8" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  0 0 0 0.5 0" in="n"/>
     </filter>
     <rect width="100%" height="100%" filter="url(#xerox)"/>
   </svg>
@@ -81,27 +86,10 @@
         </table>
         <div class="post-body">
           <div class="still" id="intro-still">
-            <!-- images/slooz_janok.png 를 올리면 이 그림 대신 사진이 깔린다. -->
-            <svg class="art" viewBox="0 0 640 360" aria-hidden="true">
-              <rect width="640" height="360" fill="#241e18"/>
-              <rect x="0" y="214" width="640" height="146" fill="#c6a43a"/>
-              <g stroke="rgba(90,60,0,.35)" stroke-width="2">
-                <path d="M0 250 H640 M0 286 H640 M0 322 H640"/>
-                <path d="M80 214 V360 M160 214 V360 M240 214 V360 M320 214 V360 M400 214 V360 M480 214 V360 M560 214 V360"/>
-              </g>
-              <rect x="48" y="36" width="168" height="120" fill="#14110e" stroke="#3a3228"/>
-              <path d="M48 36 L132 96 L216 36" fill="none" stroke="#5c5346" stroke-width="2"/>
-              <g stroke="#6a6254" stroke-width="1">
-                <path d="M62 58 H200 M62 70 H190 M62 82 H200 M62 94 H170"/>
-              </g>
-              <rect x="430" y="168" width="150" height="96" fill="#1a1a1a" stroke="#555"/>
-              <rect x="446" y="182" width="118" height="28" fill="#111" stroke="#333"/>
-              <circle cx="470" cy="232" r="10" fill="#333" stroke="#666"/>
-              <circle cx="506" cy="232" r="10" fill="#333" stroke="#666"/>
-              <circle cx="542" cy="232" r="10" fill="#6a3010" stroke="#a35a30"/>
-              <path d="M168 248 C190 200, 188 170, 176 148" fill="none" stroke="#8a8478" stroke-width="3"/>
-              <rect x="160" y="132" width="32" height="22" rx="2" fill="#1c1c1c" stroke="#777"/>
-              <rect x="168" y="124" width="16" height="10" fill="#3a3a3a"/>
+            <!-- images/slooz_janok.png : 자녹 정지 이미지. 16:9 프레임 위에 깔린다. -->
+            <svg class="ph-icon" viewBox="0 0 64 64" aria-hidden="true">
+              <rect x="6" y="14" width="52" height="36" rx="2" fill="none" stroke="#6a6a6a" stroke-width="1.5"/>
+              <polygon points="28,24 28,40 42,32" fill="none" stroke="#6a6a6a" stroke-width="1.5"/>
             </svg>
             <button type="button" class="big-play" id="intro-play" aria-label="ALL0TR0PE 재생">
               <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="#fff"/></svg>
