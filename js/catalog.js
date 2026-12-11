@@ -159,8 +159,8 @@ window.HIPREST = {
       members: ["sl00z", "lil-kelly"],
       src: "songs/SL00Z/CROSSTALK.mp3",
       duration: 162,
-      album: "",
-      year: "",
+      album: "EASY MESS Compilations vol.1",
+      year: "2012",
     },
     {
       id: "last-train",
@@ -186,8 +186,8 @@ window.HIPREST = {
       members: ["jary-mane"],
       src: "songs/Jary Mane/PLASTIC YOUTH.mp3",
       duration: 200,
-      album: "",
-      year: "",
+      album: "MJ.wav",
+      year: "2010",
     },
     {
       id: "rainforest",
