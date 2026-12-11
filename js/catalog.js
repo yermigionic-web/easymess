@@ -114,8 +114,8 @@ window.HIPREST = {
       members: ["jae-one"],
       src: "songs/JAE-ONE/08신촌.mp3",
       duration: 235,
-      album: "",
-      year: "",
+      album: "08신촌",
+      year: "2011",
     },
     {
       id: "free-drinks",
@@ -204,8 +204,8 @@ window.HIPREST = {
       members: ["m8bnot", "jary-mane"],
       src: "songs/M8BNot/자리 비움 (Standby).mp3",
       duration: 213,
-      album: "",
-      year: "",
+      album: "FaceBook",
+      year: "2011",
     },
     {
       id: "bowl",
