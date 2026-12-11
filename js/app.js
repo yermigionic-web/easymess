@@ -106,10 +106,18 @@
 
   function cassette() {
     const box = el("div", "cassette");
-    const img = document.createElement("img");
-    img.src = "assets/easy-mess-mixtape.png";
-    img.alt = "EASY MESS MIXTAPE";
-    box.append(img);
+    box.setAttribute("aria-hidden", "true");
+    box.innerHTML = [
+      '<svg viewBox="0 0 108 64">',
+      "<defs>",
+      '<clipPath id="tape-shell"><rect x="2" y="2" width="104" height="60"/></clipPath>',
+      "</defs>",
+      '<rect x="1" y="1" width="106" height="62" fill="#f4f4f6" stroke="#222"/>',
+      '<image href="assets/easy-mess-mixtape.png" x="-8" y="-12" width="128" height="87.6" clip-path="url(#tape-shell)" preserveAspectRatio="xMidYMid slice"/>',
+      '<rect x="1" y="1" width="106" height="62" fill="none" stroke="#222"/>',
+      "</svg>",
+    ].join("");
+    box.append(el("span", null, "MIXTAPE '12"));
     return box;
   }
 

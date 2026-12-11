@@ -179,8 +179,18 @@
     <section id="screen-gate" class="screen">
       <div class="gate-inner">
         <img class="gate-logo" src="logo/hiprest-logo.png" alt="국힙도 여유가 필요해">
-        <div class="cdr">
-          <img src="assets/easy-mess-demo-cd.png" alt="EASY MESS DEMO">
+        <div class="cdr" aria-hidden="true">
+          <svg viewBox="0 0 120 120">
+            <defs>
+              <clipPath id="cdr-face"><circle cx="60" cy="60" r="54"/></clipPath>
+            </defs>
+            <circle cx="60" cy="60" r="56" fill="#ececef" stroke="#b5b5be"/>
+            <image href="assets/easy-mess-demo-cd.png" x="6" y="6" width="108" height="108" clip-path="url(#cdr-face)" preserveAspectRatio="xMidYMid slice"/>
+            <circle cx="60" cy="60" r="48" fill="none" stroke="#f3b7c8" stroke-width="8" stroke-dasharray="36 150" transform="rotate(-30 60 60)"/>
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#d7d7de" stroke-width="1"/>
+            <circle cx="60" cy="60" r="16" fill="#fff6f8" stroke="#c8c8d0"/>
+            <circle cx="60" cy="60" r="4.5" fill="#222"/>
+          </svg>
         </div>
         <p class="gate-since">PRODIGY PRODUCTS · HAPJEONG · 2012</p>
         <button type="button" id="btn-enter">[ ENTER ]</button>
