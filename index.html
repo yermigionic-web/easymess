@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#111111">
+  <title>자유녹음게시판</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Crect fill='%23111' width='16' height='16'/%3E%3Cpath fill='%23e6c65a' d='M8 1.5 14 8 8 14.5 2 8Z'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="css/site.css">
+</head>
+<body class="mode-intro">
+  <!--
+    이미지 안내. 외부 이미지는 쓰지 않는다.
+    아래 경로에 파일을 올리면 새로고침 때 자동으로 채워진다.
+
+    images/slooz_janok.png
+      인트로 자녹 정지 이미지. 재생 버튼 뒤에 깔린다.
+    images/profiles/jae-one.jpg
+    images/profiles/lil-kelly.jpg
+    images/profiles/taphe-plus.jpg
+    images/profiles/jermaine.jpg
+    images/profiles/sl00z.jpg
+    images/profiles/kay-kayo.jpg
+    images/profiles/m8bnot.jpg
+      멤버 프로필. 블로그 스냅과 다른 2012년 사진.
+    images/posts/01-mixtape.jpg
+    images/posts/02-seven.jpg
+    images/posts/03-kelly.jpg
+    images/posts/04-m8bnot.jpg
+    images/posts/05-kaykayo.jpg
+    images/posts/06-jermaine.jpg
+    images/posts/07-taphe.jpg
+    images/posts/08-jaeone.jpg
+    images/posts/09-sl00z.jpg
+      릴 켈리 블로그 포스트당 1장.
+
+    로고는 저장소의 logo/ 를 그대로 쓴다.
+      logo/hiprest-logo.png
+      logo/prodigy-products-logo.png
+      logo/easy-mess-logo.png
+  -->
+
+  <audio id="engine" preload="none" playsinline></audio>
+
+  <button type="button" id="btn-skip" class="btn-skeu">[SKIP &gt;&gt;]</button>
+  <div id="dim"></div>
+  <div id="blackout"></div>
+
+  <svg class="grain" aria-hidden="true">
+    <filter id="xerox" x="0" y="0" width="100%" height="100%">
+      <feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch" result="n"/>
+      <feColorMatrix type="matrix" values="0 0 0 0 0.25  0 0 0 0 0.16  0 0 0 0 0.02  0 0 0 0.7 0" in="n"/>
+    </filter>
+    <rect width="100%" height="100%" filter="url(#xerox)"/>
+  </svg>
+
+  <main class="stage">
+    <section id="screen-intro" class="screen on">
+      <header class="hh-top">
+        <div class="hh-brand">
+          <svg class="hh-mark" viewBox="0 0 16 16" aria-hidden="true">
+            <path fill="#e6c65a" d="M8 1.2 14.2 8 8 14.8 1.8 8Z"/>
+            <path fill="#111" d="M8 4.2 11.6 8 8 11.8 4.4 8Z"/>
+          </svg>
+          <span>힙합플레이야</span>
+        </div>
+        <span class="hh-util">로그인</span>
+      </header>
+      <div class="hh-gold"></div>
+      <p class="crumb">커뮤니티 &gt; <b>자유녹음게시판</b></p>
+      <h1 class="board-name">자유녹음게시판</h1>
+      <p class="board-desc">직접 녹음한 곡을 올리는 곳입니다.</p>
+
+      <article class="post">
+        <h2 class="post-title">[자녹] 방구석에서 그냥 깎아본 거 (Allotrope)</h2>
+        <table class="meta">
+          <tr><th>작성자</th><td><b>SL00Z</b></td></tr>
+          <tr><th>작성일</th><td>2012.04.14 01:47</td></tr>
+          <tr><th>조회</th><td>1,284</td></tr>
+          <tr><th>추천</th><td id="up-cell">37</td></tr>
+        </table>
+        <div class="post-body">
+          <div class="still" id="intro-still">
+            <!-- images/slooz_janok.png 를 올리면 이 그림 대신 사진이 깔린다. -->
+            <svg class="art" viewBox="0 0 640 360" aria-hidden="true">
+              <rect width="640" height="360" fill="#241e18"/>
+              <rect x="0" y="214" width="640" height="146" fill="#c6a43a"/>
+              <g stroke="rgba(90,60,0,.35)" stroke-width="2">
+                <path d="M0 250 H640 M0 286 H640 M0 322 H640"/>
+                <path d="M80 214 V360 M160 214 V360 M240 214 V360 M320 214 V360 M400 214 V360 M480 214 V360 M560 214 V360"/>
+              </g>
+              <rect x="48" y="36" width="168" height="120" fill="#14110e" stroke="#3a3228"/>
+              <path d="M48 36 L132 96 L216 36" fill="none" stroke="#5c5346" stroke-width="2"/>
+              <g stroke="#6a6254" stroke-width="1">
+                <path d="M62 58 H200 M62 70 H190 M62 82 H200 M62 94 H170"/>
+              </g>
+              <rect x="430" y="168" width="150" height="96" fill="#1a1a1a" stroke="#555"/>
+              <rect x="446" y="182" width="118" height="28" fill="#111" stroke="#333"/>
+              <circle cx="470" cy="232" r="10" fill="#333" stroke="#666"/>
+              <circle cx="506" cy="232" r="10" fill="#333" stroke="#666"/>
+              <circle cx="542" cy="232" r="10" fill="#6a3010" stroke="#a35a30"/>
+              <path d="M168 248 C190 200, 188 170, 176 148" fill="none" stroke="#8a8478" stroke-width="3"/>
+              <rect x="160" y="132" width="32" height="22" rx="2" fill="#1c1c1c" stroke="#777"/>
+              <rect x="168" y="124" width="16" height="10" fill="#3a3a3a"/>
+            </svg>
+            <button type="button" class="big-play" id="intro-play" aria-label="ALL0TR0PE 재생">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="#fff"/></svg>
+            </button>
+          </div>
+          <p>방구석에서 그냥 깎아본 거.</p>
+          <p>믹스는 대충 함.<br>창문에 신문지 발라 둠.</p>
+          <p>들어보고 가십쇼.</p>
+          <p class="post-sign">— SL00Z</p>
+        </div>
+        <div class="post-tools">
+          <button type="button" class="btn-skeu" id="btn-up">추천 <b id="up-count">37</b></button>
+          <span class="tool-stat">조회 1,284</span>
+        </div>
+      </article>
+
+      <div class="cmt-head">댓글 <b id="cmt-count">5</b></div>
+      <div class="cmt-list" id="cmt-list">
+        <article class="cmt">
+          <div class="cmt-av" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#e6e6e6"/><circle cx="18" cy="13" r="6" fill="#bdbdbd"/><path d="M6 32c1-8 6-12 12-12s11 4 12 12" fill="#bdbdbd"/></svg>
+          </div>
+          <div>
+            <div><span class="cmt-id">눅눅한비트</span><span class="cmt-when">2012.04.14 02:18</span> <span class="cmt-ip">211.115.***.***</span></div>
+            <p>비트 눅눅한 게 죽였네요 추천 박고 갑니다</p>
+          </div>
+        </article>
+        <article class="cmt">
+          <div class="cmt-av" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#e6e6e6"/><circle cx="18" cy="13" r="6" fill="#bdbdbd"/><path d="M6 32c1-8 6-12 12-12s11 4 12 12" fill="#bdbdbd"/></svg>
+          </div>
+          <div>
+            <div><span class="cmt-id">콘크리트소년</span><span class="cmt-when">2012.04.14 02:41</span> <span class="cmt-ip">121.140.***.***</span></div>
+            <p>목소리 톤 개특이하네 ㄷㄷ</p>
+          </div>
+        </article>
+        <article class="cmt">
+          <div class="cmt-av" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#e6e6e6"/><circle cx="18" cy="13" r="6" fill="#bdbdbd"/><path d="M6 32c1-8 6-12 12-12s11 4 12 12" fill="#bdbdbd"/></svg>
+          </div>
+          <div>
+            <div><span class="cmt-id">westbridge</span><span class="cmt-when">2012.04.14 09:07</span> <span class="cmt-ip">61.78.***.***</span></div>
+            <p>훅이 없어서 더 좋음. 이 사람 합정 쪽 아님?</p>
+          </div>
+        </article>
+        <article class="cmt">
+          <div class="cmt-av" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#e6e6e6"/><circle cx="18" cy="13" r="6" fill="#bdbdbd"/><path d="M6 32c1-8 6-12 12-12s11 4 12 12" fill="#bdbdbd"/></svg>
+          </div>
+          <div>
+            <div><span class="cmt-id">반지하</span><span class="cmt-when">2012.04.14 13:22</span> <span class="cmt-ip">220.73.***.***</span></div>
+            <p>반복해서 듣는중.. 비오는 날 레알 맞음</p>
+          </div>
+        </article>
+        <article class="cmt">
+          <div class="cmt-av" aria-hidden="true">
+            <svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#e6e6e6"/><circle cx="18" cy="13" r="6" fill="#bdbdbd"/><path d="M6 32c1-8 6-12 12-12s11 4 12 12" fill="#bdbdbd"/></svg>
+          </div>
+          <div>
+            <div><span class="cmt-id">yoon_k</span><span class="cmt-when">2012.04.14 19:03</span> <span class="cmt-ip">175.223.***.***</span></div>
+            <p>앰프 소리 터질 것 같은 게 좋네요. 자녹 더 올려주셈</p>
+          </div>
+        </article>
+      </div>
+
+      <form id="composer" class="composer" autocomplete="off" onsubmit="return false;">
+        <div class="composer-row">
+          <span class="lbl">이름</span>
+          <div class="field">
+            <div class="mirror" id="name-mirror"><span class="ph">이름</span></div>
+            <input id="cmt-name" class="ghost" readonly tabindex="-1" inputmode="none" aria-label="이름" placeholder="이름">
+          </div>
+        </div>
+        <div class="composer-row">
+          <span class="lbl">내용</span>
+          <div class="composer-body">
+            <div class="field" id="body-field">
+              <div class="mirror" id="body-mirror"><i class="caret"></i><span class="ph">댓글을 입력하려면 터치하세요...</span></div>
+              <textarea id="cmt-body" class="ghost" readonly tabindex="-1" inputmode="none" rows="2" aria-label="댓글" placeholder="댓글을 입력하려면 터치하세요..."></textarea>
+            </div>
+            <button type="button" class="btn-skeu" id="cmt-submit">등록</button>
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <section id="screen-gate" class="screen">
+      <div class="gate-inner">
+        <img class="gate-logo" src="logo/hiprest-logo.png" alt="국힙도 여유가 필요해">
+        <p class="gate-since">PRODIGY PRODUCTS · HAPJEONG · 2012</p>
+        <button type="button" id="btn-enter">[ ENTER ]</button>
+      </div>
+    </section>
+
+    <section id="screen-blog" class="screen"></section>
+    <section id="screen-artist" class="screen"></section>
+  </main>
+
+  <button type="button" id="bgm-strip" hidden>BGM</button>
+
+  <div class="dock" id="intro-dock">
+    <button type="button" class="dock-btn" id="dock-toggle" aria-label="재생">
+      <svg viewBox="0 0 24 24" id="dock-icon" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="#fff"/></svg>
+    </button>
+    <div class="dock-mid">
+      <div class="dock-title">ALL0TR0PE <span>SL00Z</span></div>
+      <div class="seek" id="dock-seek"><i id="dock-fill"></i></div>
+    </div>
+    <div class="dock-time" id="dock-time">0:00 / 4:11</div>
+  </div>
+
+  <div class="player" id="player" hidden>
+    <div class="player-row">
+      <button type="button" class="p-btn" id="p-prev" aria-label="이전 곡">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="2.4" height="14" fill="#fff"/><polygon points="18,5 8,12 18,19" fill="#fff"/></svg>
+      </button>
+      <button type="button" class="p-btn" id="p-toggle" aria-label="재생">
+        <svg viewBox="0 0 24 24" id="p-icon" aria-hidden="true"><polygon points="8,5 20,12 8,19" fill="#fff"/></svg>
+      </button>
+      <button type="button" class="p-btn" id="p-next" aria-label="다음 곡">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,5 16,12 6,19" fill="#fff"/><rect x="16.6" y="5" width="2.4" height="14" fill="#fff"/></svg>
+      </button>
+      <div class="p-mid">
+        <button type="button" class="p-title-btn" id="p-open">
+          <div class="p-title" id="p-title">—</div>
+          <div class="p-artist" id="p-artist"></div>
+        </button>
+      </div>
+      <button type="button" class="btn-skeu lyric-btn" id="p-lyric">가사</button>
+    </div>
+    <div class="seek" id="p-seek"><i id="p-fill"></i></div>
+    <div class="p-times"><span id="p-cur">0:00</span><span id="p-dur">0:00</span></div>
+  </div>
+
+  <section class="lyrics" id="lyrics" hidden>
+    <div class="lyrics-bar">
+      <strong>가사</strong>
+      <div class="lyrics-song" id="lyrics-song"></div>
+      <button type="button" class="btn-skeu lyric-btn" id="lyrics-close">닫기</button>
+    </div>
+    <div class="lyrics-body" id="lyrics-body"></div>
+  </section>
+
+  <script src="js/lyrics.js"></script>
+  <script src="js/catalog.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

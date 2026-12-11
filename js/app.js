@@ -1,0 +1,884 @@
+(function () {
+  const H = window.HIPREST;
+  const Bus = window.Bus;
+  const LINE = "저희 크루 구하고 있는데 같이 해 주실래요?";
+
+  const $ = function (sel, root) { return (root || document).querySelector(sel); };
+  const $$ = function (sel, root) { return Array.prototype.slice.call((root || document).querySelectorAll(sel)); };
+
+  const intro = $("#screen-intro");
+  const gate = $("#screen-gate");
+  const blog = $("#screen-blog");
+  const artist = $("#screen-artist");
+  const composer = $("#composer");
+  const nameMirror = $("#name-mirror");
+  const nameInput = $("#cmt-name");
+  const bodyMirror = $("#body-mirror");
+  const bodyInput = $("#cmt-body");
+  const submitBtn = $("#cmt-submit");
+  const dim = $("#dim");
+  const blackout = $("#blackout");
+  const player = $("#player");
+  const lyrics = $("#lyrics");
+  const dock = $("#intro-dock");
+
+  const state = {
+    blogScroll: 0,
+    blogBuilt: false,
+    artistId: null,
+    likes: {},
+    fans: {},
+    fanned: {},
+    pinned: false,
+    ritualToken: 0,
+    tab: "diary",
+  };
+
+  function member(id) {
+    return H.members.find(function (m) { return m.id === id; });
+  }
+
+  function track(id) {
+    return H.tracks.find(function (t) { return t.id === id; });
+  }
+
+  function fmt(sec) {
+    sec = Math.max(0, Math.floor(sec || 0));
+    const m = Math.floor(sec / 60);
+    const s = sec % 60;
+    return m + ":" + String(s).padStart(2, "0");
+  }
+
+  function totalDuration() {
+    return H.tracks.reduce(function (sum, t) { return sum + t.duration; }, 0);
+  }
+
+  function entered() {
+    return sessionStorage.getItem("hiprestEntered") === "1";
+  }
+
+  function markEntered() {
+    sessionStorage.setItem("hiprestEntered", "1");
+  }
+
+  function iconPlay() {
+    return '<polygon points="8,5 20,12 8,19" fill="#fff"/>';
+  }
+
+  function iconPause() {
+    return '<rect x="7" y="5" width="3.4" height="14" fill="#fff"/><rect x="13.6" y="5" width="3.4" height="14" fill="#fff"/>';
+  }
+
+  function setIcon(svg, playing) {
+    svg.innerHTML = playing ? iconPause() : iconPlay();
+  }
+
+  function el(tag, cls, text) {
+    const node = document.createElement(tag);
+    if (cls) node.className = cls;
+    if (text != null) node.textContent = text;
+    return node;
+  }
+
+  function memberLink(id, label) {
+    const m = member(id);
+    const a = document.createElement("a");
+    a.className = "mem";
+    a.href = "#/a/" + id;
+    a.textContent = label || (m ? m.name : id);
+    return a;
+  }
+
+  function sketchSvg(n) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 320 240");
+    svg.setAttribute("class", "sketch");
+    svg.setAttribute("aria-hidden", "true");
+    const win = 18 + (n % 3) * 22;
+    const amp = 198 + (n % 2) * 20;
+    const mic = 118 + (n % 4) * 16;
+    svg.innerHTML = [
+      '<rect width="320" height="240" fill="#ddd4c4"/>',
+      '<rect y="150" width="320" height="90" fill="#e0c15a"/>',
+      '<g stroke="rgba(90,60,0,.28)" stroke-width="1.5">',
+      '<path d="M0 168H320M0 192H320M0 216H320"/>',
+      '<path d="M40 150v90M80 150v90M120 150v90M160 150v90M200 150v90M240 150v90M280 150v90"/>',
+      "</g>",
+      '<rect x="' + win + '" y="22" width="78" height="58" fill="#cfc6b4" stroke="#8d8474"/>',
+      '<path d="M' + win + ' 22l39 30 39-30" fill="none" stroke="#8d8474"/>',
+      '<rect x="' + amp + '" y="98" width="72" height="54" fill="#2a2a2a" stroke="#555"/>',
+      '<circle cx="' + (amp + 22) + '" cy="130" r="7" fill="#444"/>',
+      '<circle cx="' + (amp + 48) + '" cy="130" r="7" fill="#6a3010"/>',
+      '<path d="M' + mic + ' 168c8-26 14-40 10-58" fill="none" stroke="#6a6458" stroke-width="2"/>',
+      '<rect x="' + (mic - 2) + '" y="100" width="22" height="14" fill="#3a3a3a"/>',
+    ].join("");
+    return svg;
+  }
+
+  function silhouette() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("viewBox", "0 0 200 240");
+    svg.setAttribute("class", "silhouette");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = '<rect width="200" height="240" fill="#161616"/><circle cx="100" cy="78" r="36" fill="rgba(255,255,255,.2)"/><path d="M36 220c6-52 28-78 64-78s58 26 64 78" fill="rgba(255,255,255,.16)"/>';
+    return svg;
+  }
+
+  function mountImage(slot) {
+    const src = slot.getAttribute("data-image");
+    if (!src) return;
+    const img = new Image();
+    img.alt = "";
+    img.decoding = "async";
+    img.onload = function () {
+      slot.classList.add("has-image");
+      slot.appendChild(img);
+    };
+    img.src = Bus.assetUrl(src);
+  }
+
+  function showScreen(name) {
+    if (document.body.classList.contains("mode-blog")) {
+      state.blogScroll = window.scrollY;
+    }
+    ["intro", "gate", "blog", "artist"].forEach(function (key) {
+      document.body.classList.toggle("mode-" + key, key === name);
+    });
+    document.body.classList.remove("skin-melon", "skin-bugs");
+    if (name === "artist" && state.artistId) {
+      const skinMember = member(state.artistId);
+      if (skinMember) document.body.classList.add("skin-" + skinMember.skin);
+    }
+    intro.classList.toggle("on", name === "intro");
+    gate.classList.toggle("on", name === "gate");
+    blog.classList.toggle("on", name === "blog");
+    artist.classList.toggle("on", name === "artist");
+    const titles = {
+      intro: "자유녹음게시판",
+      gate: "ENTER",
+      blog: "Prodigy Products — 작업일지",
+    };
+    if (name !== "artist") document.title = titles[name] || "HIPREST";
+    if (name !== "blog") window.scrollTo(0, 0);
+    syncChrome();
+  }
+
+  function parseHash() {
+    const hash = location.hash || "#/intro";
+    const artistMatch = hash.match(/^#\/a\/([a-z0-9-]+)/i);
+    if (artistMatch) return { screen: "artist", id: artistMatch[1] };
+    if (hash.indexOf("#/blog") === 0) return { screen: "blog" };
+    if (hash.indexOf("#/enter") === 0) return { screen: "gate" };
+    return { screen: "intro" };
+  }
+
+  function go(hash) {
+    if (location.hash === hash) applyRoute();
+    else location.hash = hash;
+  }
+
+  function applyRoute() {
+    const route = parseHash();
+    if (!entered() && (route.screen === "blog" || route.screen === "artist")) {
+      if (location.hash !== "#/intro") location.hash = "#/intro";
+      else showScreen("intro");
+      return;
+    }
+    if (route.screen === "intro") {
+      showScreen("intro");
+      return;
+    }
+    if (route.screen === "gate") {
+      showScreen("gate");
+      return;
+    }
+    if (route.screen === "blog") {
+      ensureBlog();
+      showScreen("blog");
+      requestAnimationFrame(function () { window.scrollTo(0, state.blogScroll); });
+      return;
+    }
+    if (!member(route.id)) {
+      location.hash = "#/blog";
+      return;
+    }
+    renderArtist(route.id);
+    showScreen("artist");
+  }
+
+  function wait(ms) {
+    return new Promise(function (resolve) { setTimeout(resolve, ms); });
+  }
+
+  function placeholderBody() {
+    bodyMirror.classList.add("idle");
+    bodyMirror.replaceChildren();
+    const caret = el("i", "caret");
+    const ph = el("span", "ph", "댓글을 입력하려면 터치하세요...");
+    bodyMirror.append(caret, ph);
+    bodyInput.value = "";
+  }
+
+  function placeholderName() {
+    nameMirror.replaceChildren();
+    nameMirror.append(el("span", "ph", "이름"));
+    nameInput.value = "";
+  }
+
+  function writeMirror(mirror, input, text) {
+    mirror.classList.remove("idle");
+    mirror.replaceChildren();
+    mirror.append(el("span", "val", text), el("i", "caret"));
+    input.value = text;
+  }
+
+  async function typeInto(mirror, input, text, speed) {
+    const token = state.ritualToken;
+    for (let i = 1; i <= text.length; i += 1) {
+      if (token !== state.ritualToken) return false;
+      writeMirror(mirror, input, text.slice(0, i));
+      await wait(speed);
+    }
+    return token === state.ritualToken;
+  }
+
+  function resetComposer() {
+    composer.classList.remove("is-zoomed");
+    composer.style.position = "";
+    composer.style.top = "";
+    composer.style.left = "";
+    composer.style.width = "";
+    composer.style.margin = "";
+    composer.style.zIndex = "";
+    submitBtn.classList.remove("is-down");
+    document.body.classList.remove("ritual");
+    placeholderName();
+    placeholderBody();
+  }
+
+  function pinComment() {
+    if (state.pinned) return;
+    state.pinned = true;
+    const article = el("article", "cmt just-posted");
+    const av = el("div", "cmt-av");
+    av.innerHTML = '<svg viewBox="0 0 36 36"><rect width="36" height="36" fill="#f3e7a8"/><circle cx="18" cy="13" r="6" fill="#c4a24a"/><path d="M6 32c1-8 6-12 12-12s11 4 12 12" fill="#c4a24a"/></svg>';
+    const body = el("div");
+    const head = el("div");
+    head.append(el("span", "cmt-id", "Lil Kelly"));
+    head.append(el("span", "cmt-when", "2012.04.14 23:58"));
+    head.append(document.createTextNode(" "));
+    head.append(el("span", "cmt-ip", "121.167.***.***"));
+    body.append(head);
+    body.append(el("p", null, LINE));
+    article.append(av, body);
+    $("#cmt-list").appendChild(article);
+    $("#cmt-count").textContent = "6";
+  }
+
+  async function startRitual() {
+    if (document.body.classList.contains("ritual")) return;
+    const token = ++state.ritualToken;
+    document.body.classList.add("ritual");
+    const rect = composer.getBoundingClientRect();
+    composer.style.position = "fixed";
+    composer.style.top = rect.top + "px";
+    composer.style.left = rect.left + "px";
+    composer.style.width = rect.width + "px";
+    composer.style.margin = "0";
+    composer.style.zIndex = "40";
+    await wait(40);
+    if (token !== state.ritualToken) return;
+    composer.classList.add("is-zoomed");
+    composer.style.top = "";
+    composer.style.left = "";
+    composer.style.width = "";
+    await wait(820);
+    if (token !== state.ritualToken) return;
+    const named = await typeInto(nameMirror, nameInput, "Lil Kelly", 78);
+    if (!named) return;
+    await wait(280);
+    if (token !== state.ritualToken) return;
+    const typed = await typeInto(bodyMirror, bodyInput, LINE, 92);
+    if (!typed) return;
+    await wait(460);
+    if (token !== state.ritualToken) return;
+    submitBtn.classList.add("is-down");
+    await wait(260);
+    if (token !== state.ritualToken) return;
+    pinComment();
+    blackout.classList.add("on");
+    await wait(700);
+    if (token !== state.ritualToken) {
+      blackout.classList.remove("on");
+      return;
+    }
+    resetComposer();
+    location.hash = "#/enter";
+    await wait(40);
+    blackout.classList.remove("on");
+  }
+
+  function abortToBlog() {
+    state.ritualToken += 1;
+    blackout.classList.remove("on");
+    resetComposer();
+    markEntered();
+    go("#/blog");
+  }
+
+  function artistQueue(id) {
+    return H.tracks.filter(function (t) { return t.members.indexOf(id) !== -1; }).map(function (t) { return t.id; });
+  }
+
+  function fullQueue() {
+    return H.tracks.map(function (t) { return t.id; });
+  }
+
+  function fieldText(value) {
+    return value ? value : "—";
+  }
+
+  function buildRow(t, index, queueName) {
+    const row = el("div", "row");
+    row.setAttribute("data-track", t.id);
+    row.setAttribute("data-queue", queueName);
+    const no = el("div", "row-no");
+    no.append(el("span", "num", String(index + 1).padStart(2, "0")));
+    const eq = el("span", "eq");
+    eq.append(el("i"), el("i"), el("i"));
+    no.append(eq);
+    const main = el("div", "row-main");
+    main.append(el("div", "row-title", t.title));
+    const who = el("div", "row-who");
+    t.members.forEach(function (id, i) {
+      if (i) who.append(document.createTextNode(", "));
+      who.append(memberLink(id));
+    });
+    const meta = el("div", "row-meta");
+    const album = el("span");
+    album.append(document.createTextNode("앨범 "));
+    const albumB = el("b", t.album ? null : "empty", fieldText(t.album));
+    album.append(albumB);
+    const year = el("span");
+    year.append(document.createTextNode("년도 "));
+    year.append(el("b", t.year ? null : "empty", fieldText(t.year)));
+    meta.append(album, year);
+    main.append(who, meta);
+    row.append(no, main, el("div", "row-time", fmt(t.duration)));
+    return row;
+  }
+
+  function ensureBlog() {
+    if (state.blogBuilt) return;
+    state.blogBuilt = true;
+
+    const bar = el("div", "pp-bar");
+    const logo = document.createElement("img");
+    logo.src = "logo/prodigy-products-logo.png";
+    logo.alt = "Prodigy Products";
+    bar.append(logo);
+
+    const idRow = el("div", "blog-id");
+    const plate = el("div", "em-plate");
+    const em = document.createElement("img");
+    em.src = "logo/easy-mess-logo.png";
+    em.alt = "EASY MESS";
+    plate.append(em);
+    const idText = el("div");
+    idText.append(el("p", "blog-kicker", "PRODIGY PRODUCTS"));
+    idText.append(el("h1", null, "작업일지"));
+    idText.append(el("p", "blog-sub", "EASY MESS · by Lil Kelly · 합정 반지하"));
+    idRow.append(plate, idText);
+
+    const tools = el("div", "blog-tools");
+    const counter = el("div", "counter");
+    [["TODAY", "14"], ["TOTAL", "004821"]].forEach(function (pair) {
+      const cell = el("div");
+      cell.append(el("b", null, pair[0]), el("span", null, pair[1]));
+      counter.append(cell);
+    });
+    tools.append(counter);
+
+    const bgm = el("div", "bgm");
+    bgm.id = "bgm";
+    bgm.append(el("div", "bgm-badge", "BGM"));
+    const bgmBtn = el("button", "bgm-toggle");
+    bgmBtn.type = "button";
+    bgmBtn.id = "bgm-toggle";
+    bgmBtn.setAttribute("aria-label", "BGM 재생");
+    bgmBtn.innerHTML = '<svg viewBox="0 0 24 24" id="bgm-icon">' + iconPlay() + "</svg>";
+    const meta = el("div", "bgm-meta");
+    meta.append(el("div", "bgm-title", "ALL0TR0PE"));
+    meta.append(el("div", "bgm-artist", "SL00Z"));
+    const barLine = el("div", "bgm-bar");
+    const barFill = el("i");
+    barFill.id = "bgm-fill";
+    barLine.append(barFill);
+    meta.append(barLine);
+    const vol = el("label", "vol");
+    vol.append(document.createTextNode("VOL "));
+    const volNum = el("b", null, "30");
+    volNum.id = "vol-num";
+    vol.append(volNum);
+    const range = document.createElement("input");
+    range.type = "range";
+    range.id = "bgm-vol";
+    range.min = "0";
+    range.max = "100";
+    range.value = String(Math.round(H.bgmVolume * 100));
+    range.setAttribute("aria-label", "BGM 볼륨");
+    vol.append(range);
+    bgm.append(bgmBtn, meta, vol);
+
+    const tabs = el("div", "tabs");
+    tabs.setAttribute("role", "tablist");
+    const tabDiary = el("button", null, "다이어리");
+    const tabTape = el("button", null, "믹스테잎");
+    tabDiary.type = "button";
+    tabTape.type = "button";
+    tabDiary.setAttribute("role", "tab");
+    tabTape.setAttribute("role", "tab");
+    tabDiary.dataset.tab = "diary";
+    tabTape.dataset.tab = "tape";
+    tabs.append(tabDiary, tabTape);
+
+    const diary = el("div", "panel");
+    diary.id = "panel-diary";
+    const tape = el("div", "panel");
+    tape.id = "panel-tape";
+
+    H.posts.forEach(function (post, postIndex) {
+      const card = el("article", "post-card");
+      card.append(el("p", "post-date", post.date));
+      card.append(el("h2", null, post.title));
+      const print = el("div", "print");
+      const photo = el("div", "post-photo");
+      photo.setAttribute("data-image", post.image);
+      photo.append(sketchSvg(postIndex));
+      print.append(photo);
+      card.append(print);
+      const copy = el("div", "post-copy");
+      post.lines.forEach(function (line, index) {
+        if (index) copy.append(document.createElement("br"));
+        if (!line.length) return;
+        line.forEach(function (part) {
+          if (part.m) copy.append(memberLink(part.m));
+          else copy.append(document.createTextNode(part.t));
+        });
+      });
+      card.append(copy);
+      const tags = el("div", "tagline");
+      post.tags.forEach(function (tag) {
+        if (tag.m) {
+          const a = memberLink(tag.m, "#" + member(tag.m).name);
+          a.classList.add("tag");
+          tags.append(a);
+        } else {
+          tags.append(el("span", "tag", "#" + tag.t));
+        }
+      });
+      card.append(tags);
+      const foot = el("div", "post-foot");
+      const like = el("button", "btn-skeu like");
+      like.type = "button";
+      like.dataset.like = post.id;
+      state.likes[post.id] = post.likes;
+      like.textContent = "공감 " + post.likes;
+      foot.append(like);
+      card.append(foot);
+      diary.append(card);
+      mountImage(photo);
+    });
+
+    const more = el("button", "btn-skeu diary-more", "믹스테잎 열네 곡 바로 듣기");
+    more.type = "button";
+    more.id = "open-tape";
+    diary.append(more);
+
+    const head = el("div", "tape-head");
+    head.append(el("p", "kicker", "PRODIGY PRODUCTS"));
+    head.append(el("h2", null, "EASY MESS — 2012 COMPILATION"));
+    head.append(el("p", null, "합정 반지하 · 14 TRACKS · " + fmt(totalDuration())));
+    tape.append(head);
+    const cols = el("div", "cols");
+    cols.append(el("span", null, "#"), el("span", null, "곡 · 아티스트 · 앨범 · 년도"), el("span", null, "시간"));
+    tape.append(cols);
+    H.tracks.forEach(function (t, i) { tape.append(buildRow(t, i, "mixtape")); });
+
+    const foot = el("footer", "blog-foot");
+    foot.append(document.createTextNode("© 2012 Prodigy Products. 합정 반지하."));
+    foot.append(document.createElement("br"));
+    foot.append(document.createTextNode("무단복제 금지. 스피커 볼륨 주의."));
+
+    blog.append(bar, idRow, tools, bgm, tabs, diary, tape, foot);
+    setTab(state.tab);
+
+    tabs.addEventListener("click", function (event) {
+      const btn = event.target.closest("button");
+      if (!btn) return;
+      setTab(btn.dataset.tab);
+      window.scrollTo(0, 0);
+    });
+    more.addEventListener("click", function () {
+      setTab("tape");
+      window.scrollTo(0, 0);
+    });
+    bgmBtn.addEventListener("click", function () { Bus.playBgm(); });
+    range.addEventListener("input", function () {
+      volNum.textContent = range.value;
+      Bus.setBgmVolume(Number(range.value) / 100);
+    });
+    blog.addEventListener("click", function (event) {
+      const like = event.target.closest("[data-like]");
+      if (like) {
+        const id = like.dataset.like;
+        state.likes[id] += 1;
+        like.textContent = "공감 " + state.likes[id];
+        like.classList.add("is-down");
+        setTimeout(function () { like.classList.remove("is-down"); }, 140);
+        return;
+      }
+      const row = event.target.closest("[data-track]");
+      if (!row || event.target.closest("a")) return;
+      Bus.playTrack(row.dataset.track, fullQueue());
+    });
+  }
+
+  function setTab(name) {
+    state.tab = name === "tape" ? "tape" : "diary";
+    $$("#screen-blog .tabs button").forEach(function (btn) {
+      btn.setAttribute("aria-selected", btn.dataset.tab === state.tab ? "true" : "false");
+    });
+    const diary = $("#panel-diary");
+    const tape = $("#panel-tape");
+    if (diary) diary.classList.toggle("on", state.tab === "diary");
+    if (tape) tape.classList.toggle("on", state.tab === "tape");
+  }
+
+  function loadFans() {
+    try {
+      state.fans = JSON.parse(sessionStorage.getItem("hiprestFans") || "{}");
+      state.fanned = JSON.parse(sessionStorage.getItem("hiprestFanned") || "{}");
+    } catch (e) {
+      state.fans = {};
+      state.fanned = {};
+    }
+  }
+
+  function saveFans() {
+    sessionStorage.setItem("hiprestFans", JSON.stringify(state.fans));
+    sessionStorage.setItem("hiprestFanned", JSON.stringify(state.fanned));
+  }
+
+  function fanCount(id) {
+    const base = member(id).fans;
+    return base + (state.fans[id] || 0);
+  }
+
+  function renderArtist(id) {
+    const m = member(id);
+    state.artistId = id;
+    document.title = m.name + " — Karugs!";
+    artist.className = "screen on skin-" + m.skin;
+    artist.replaceChildren();
+
+    const bar = el("header", "topbar");
+    const back = el("button", "nav-back");
+    back.type = "button";
+    back.id = "nav-back";
+    back.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><polyline points="15,5 8,12 15,19" fill="none" stroke="#fff" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="square"/></svg><span>뒤로</span>';
+    const brand = el("div", "brand");
+    brand.innerHTML = '<svg viewBox="0 0 18 18" aria-hidden="true"><circle cx="9" cy="9" r="8" fill="none" stroke="#fff" stroke-width="1.4"/><polygon points="7,5 13,9 7,13" fill="#fff"/></svg>';
+    brand.append(el("span", "brand-name", "Karugs!"));
+    bar.append(back, brand);
+
+    const hero = el("div", "hero");
+    const photo = el("div", "hero-photo");
+    photo.setAttribute("data-image", m.profile);
+    photo.append(silhouette());
+    const shade = el("div", "hero-shade");
+    const copy = el("div", "hero-copy");
+    copy.append(el("p", "hero-kr", m.kr));
+    copy.append(el("h1", null, m.name));
+    copy.append(el("p", "hero-age", m.age + "세 · 2012"));
+    hero.append(photo, shade, copy);
+
+    const rule = el("div", "hero-rule");
+    const profile = el("div", "profile");
+    profile.append(el("p", "oneliner", m.line));
+    const fanRow = el("div", "fan-row");
+    const fanBtn = el("button", "btn-skeu fan-btn");
+    fanBtn.type = "button";
+    fanBtn.id = "fan-btn";
+    fanBtn.innerHTML = '<svg class="heart" viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 20s-7-4.4-9.2-8.2C1 9.2 2.2 6 5.4 6c1.8 0 3 1 3.8 2.2C10 7 11.2 6 13 6c3.2 0 4.4 3.2 2.6 5.8C19 15.6 12 20 12 20z"/></svg>';
+    fanBtn.append(el("span", null, state.fanned[id] ? "팬" : "팬맺기"));
+    if (state.fanned[id]) fanBtn.classList.add("is-in");
+    const count = el("div", "fan-count");
+    count.append(document.createTextNode("팬 "));
+    count.append(el("b", null, fanCount(id).toLocaleString("ko-KR")));
+    count.id = "fan-count";
+    fanRow.append(fanBtn, count);
+    profile.append(fanRow);
+
+    const label = el("h2", "sec-label", "참여곡");
+    const list = el("div", "tracklist");
+    list.id = "artist-tracks";
+    const mine = H.tracks.filter(function (t) { return t.members.indexOf(id) !== -1; });
+    mine.forEach(function (t, index) {
+      list.append(buildRow(t, index, "artist"));
+    });
+
+    artist.append(bar, hero, rule, profile, label, list);
+    mountImage(photo);
+    markPlaying();
+
+    back.addEventListener("click", function () {
+      if (!lyrics.hidden) {
+        closeLyrics();
+        return;
+      }
+      if (history.length > 1) history.back();
+      else go("#/blog");
+    });
+    fanBtn.addEventListener("click", function () {
+      state.fans[id] = (state.fans[id] || 0) + 1;
+      state.fanned[id] = true;
+      saveFans();
+      fanBtn.classList.add("is-down", "is-in");
+      fanBtn.querySelector("span").textContent = "팬";
+      $("#fan-count b").textContent = fanCount(id).toLocaleString("ko-KR");
+      const plus = el("span", "plus", "+1");
+      fanRow.append(plus);
+      setTimeout(function () {
+        fanBtn.classList.remove("is-down");
+        plus.remove();
+      }, 700);
+    });
+    list.addEventListener("click", function (event) {
+      const row = event.target.closest("[data-track]");
+      if (!row || event.target.closest("a")) return;
+      Bus.playTrack(row.dataset.track, artistQueue(id));
+    });
+  }
+
+  let lyricsFor = null;
+
+  function openLyrics() {
+    const snap = Bus.getState();
+    if (!snap.track) return;
+    lyricsFor = snap.track.id;
+    const lines = (window.LYRICS && window.LYRICS[snap.track.id]) || [];
+    $("#lyrics-song").textContent = snap.track.title + " — " + snap.track.members.map(function (id) {
+      return member(id).name;
+    }).join(", ");
+    const body = $("#lyrics-body");
+    body.replaceChildren();
+    if (!lines.length) {
+      body.append(el("p", "lyrics-empty", "이 곡의 가사는 등록되지 않았습니다."));
+    } else {
+      lines.forEach(function (line) {
+        if (line === "") {
+          body.append(el("span", "blank"));
+          return;
+        }
+        const section = /^\[(.+)\]$/.exec(line);
+        if (section) {
+          body.append(el("span", "sec", section[1]));
+          return;
+        }
+        body.append(document.createTextNode(line));
+        body.append(document.createElement("br"));
+      });
+    }
+    lyrics.hidden = false;
+    document.body.classList.add("lyrics-open");
+    body.scrollTop = 0;
+  }
+
+  function closeLyrics() {
+    lyrics.hidden = true;
+    lyricsFor = null;
+    document.body.classList.remove("lyrics-open");
+  }
+
+  function markPlaying() {
+    const snap = Bus.getState();
+    const playing = snap.mode === "track" && !snap.paused;
+    $$("[data-track]").forEach(function (row) {
+      const on = snap.mode === "track" && row.dataset.track === snap.trackId;
+      row.classList.toggle("is-current", on);
+      row.classList.toggle("is-playing", on && playing);
+    });
+  }
+
+  function syncChrome() {
+    const snap = Bus.getState();
+    const onIntro = document.body.classList.contains("mode-intro");
+    const onGate = document.body.classList.contains("mode-gate");
+    const trackMode = snap.mode === "track";
+    dock.hidden = !(onIntro && !trackMode);
+    player.hidden = !trackMode || onGate;
+    document.body.classList.toggle("has-player", trackMode && !onGate);
+    document.body.classList.toggle("has-bgm", onArtistBgm(snap));
+    const strip = $("#bgm-strip");
+    if (strip) {
+      const showStrip = onArtistBgm(snap) && !onGate;
+      strip.hidden = !showStrip;
+      strip.textContent = (snap.paused ? "▶" : "❚❚") + "  BGM  ALL0TR0PE";
+    }
+    if ((onGate || !trackMode) && !lyrics.hidden) closeLyrics();
+    else if (trackMode && snap.track && !lyrics.hidden && lyricsFor !== snap.track.id) openLyrics();
+
+    const bgmOn = snap.mode === "bgm" && !snap.paused;
+    const dockIcon = $("#dock-icon");
+    const playIcon = $("#intro-play svg");
+    if (dockIcon) setIcon(dockIcon, bgmOn);
+    if (playIcon) setIcon(playIcon, bgmOn);
+    $("#intro-play").setAttribute("aria-label", bgmOn ? "일시정지" : "ALL0TR0PE 재생");
+    $("#dock-toggle").setAttribute("aria-label", bgmOn ? "일시정지" : "재생");
+
+    const bgmDur = snap.bgmDuration || track("allotrope").duration;
+    const bgmNow = snap.mode === "bgm" ? snap.currentTime : snap.bgmTime;
+    const dockFill = $("#dock-fill");
+    if (dockFill) dockFill.style.width = (bgmDur ? (bgmNow / bgmDur) * 100 : 0) + "%";
+    const dockTime = $("#dock-time");
+    if (dockTime) dockTime.textContent = fmt(bgmNow) + " / " + fmt(bgmDur);
+    markPlaying();
+
+    const bgm = $("#bgm");
+    if (bgm) {
+      bgm.classList.toggle("is-on", bgmOn);
+      const bgmIcon = $("#bgm-icon");
+      if (bgmIcon) setIcon(bgmIcon, bgmOn);
+      const fill = $("#bgm-fill");
+      if (fill) fill.style.width = (bgmDur ? (bgmNow / bgmDur) * 100 : 0) + "%";
+      $("#bgm-toggle").setAttribute("aria-label", bgmOn ? "BGM 일시정지" : "BGM 재생");
+    }
+
+    if (!trackMode || !snap.track) return;
+    const skin = document.body.classList.contains("mode-artist")
+      ? (document.body.classList.contains("skin-bugs") ? "bugs" : "melon")
+      : "";
+    player.classList.toggle("skin-melon", skin === "melon");
+    player.classList.toggle("skin-bugs", skin === "bugs");
+    $("#p-title").textContent = snap.track.title;
+    $("#p-artist").textContent = snap.track.members.map(function (id) { return member(id).name; }).join(", ");
+    setIcon($("#p-icon"), !snap.paused);
+    $("#p-toggle").setAttribute("aria-label", snap.paused ? "재생" : "일시정지");
+    const ratio = snap.duration ? snap.currentTime / snap.duration : 0;
+    $("#p-fill").style.width = (ratio * 100) + "%";
+    $("#p-cur").textContent = fmt(snap.currentTime);
+    $("#p-dur").textContent = fmt(snap.duration);
+    const q = snap.queue;
+    const index = q.indexOf(snap.trackId);
+    $("#p-prev").disabled = index <= 0;
+    $("#p-next").disabled = index < 0 || index >= q.length - 1;
+  }
+
+  function onArtistBgm(snap) {
+    return document.body.classList.contains("mode-artist") && snap.mode === "bgm";
+  }
+
+  function bindSeek(node, allow, readDuration) {
+    function at(event) {
+      if (!allow()) return;
+      const rect = node.getBoundingClientRect();
+      const x = event.clientX - rect.left;
+      const ratio = Math.min(1, Math.max(0, x / rect.width));
+      const dur = readDuration();
+      if (dur) Bus.seek(ratio * dur);
+    }
+    node.addEventListener("pointerdown", function (event) {
+      if (!allow()) return;
+      node.setPointerCapture(event.pointerId);
+      at(event);
+    });
+    node.addEventListener("pointermove", function (event) {
+      if (!node.hasPointerCapture(event.pointerId)) return;
+      at(event);
+    });
+  }
+
+  $("#bgm-strip").addEventListener("click", function () { Bus.playBgm(); });
+  $("#intro-still").addEventListener("click", function () { Bus.playBgm(); });
+  $("#dock-toggle").addEventListener("click", function () { Bus.playBgm(); });
+  $("#btn-skip").addEventListener("click", abortToBlog);
+  $("#btn-enter").addEventListener("click", function () {
+    markEntered();
+    go("#/blog");
+  });
+
+  $("#btn-up").addEventListener("click", function () {
+    const btn = $("#btn-up");
+    if (btn.dataset.done) return;
+    btn.dataset.done = "1";
+    btn.classList.add("is-down");
+    $("#up-count").textContent = "38";
+    $("#up-cell").textContent = "38";
+  });
+
+  composer.addEventListener("pointerdown", function (event) {
+    if (event.target.closest("button")) return;
+    event.preventDefault();
+  });
+  composer.addEventListener("pointerup", function (event) {
+    if (event.target.closest("#cmt-submit") || event.target.closest(".field") || event.target.closest(".lbl")) {
+      startRitual();
+    }
+  });
+
+  $("#p-toggle").addEventListener("click", function () { Bus.toggleTrack(); });
+  $("#p-prev").addEventListener("click", function () { Bus.prev(); });
+  $("#p-next").addEventListener("click", function () { Bus.next(); });
+  $("#p-lyric").addEventListener("click", openLyrics);
+  $("#p-open").addEventListener("click", openLyrics);
+  $("#lyrics-close").addEventListener("click", closeLyrics);
+
+  bindSeek($("#dock-seek"), function () {
+    const snap = Bus.getState();
+    return snap.mode === "bgm";
+  }, function () {
+    return Bus.getState().bgmDuration;
+  });
+  bindSeek($("#p-seek"), function () {
+    return Bus.getState().mode === "track";
+  }, function () {
+    return Bus.getState().duration;
+  });
+
+  document.addEventListener("keydown", function (event) {
+    if (event.key === "Escape" && !lyrics.hidden) closeLyrics();
+  });
+
+  const still = $("#intro-still");
+  const shot = new Image();
+  shot.alt = "";
+  shot.onload = function () {
+    still.classList.add("has-image");
+    still.insertBefore(shot, still.firstChild);
+  };
+  /* images/slooz_janok.png */
+  shot.src = "images/slooz_janok.png";
+
+  Bus.on(function () { syncChrome(); });
+
+  let raf = 0;
+  function tick() {
+    syncChrome();
+    if (!Bus.audio.paused) raf = requestAnimationFrame(tick);
+  }
+  Bus.audio.addEventListener("play", function () {
+    cancelAnimationFrame(raf);
+    tick();
+  });
+  Bus.audio.addEventListener("pause", syncChrome);
+  Bus.audio.addEventListener("ended", syncChrome);
+
+  loadFans();
+  placeholderName();
+  placeholderBody();
+  window.addEventListener("hashchange", applyRoute);
+  if (!location.hash) history.replaceState(null, "", "#/intro");
+  applyRoute();
+  syncChrome();
+})();
