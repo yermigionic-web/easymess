@@ -43,7 +43,11 @@ body {
   text-size-adjust: 100%;
   -webkit-text-size-adjust: 100%;
   touch-action: manipulation;
-  background: #e4e4e4;
+  background-color: #f6d5e0;
+  background-image:
+    linear-gradient(to right, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
 
 button, input, textarea { font-family: inherit; letter-spacing: inherit; }
@@ -54,20 +58,15 @@ a { color: #1a3c86; }
 ::selection { background: #ffe56a; color: #111; }
 
 body.mode-intro,
+body.mode-gate,
 body.mode-blog,
 body.mode-artist {
-  background-color: #f6dbe3;
+  background-color: #f6d5e0;
   background-image:
-    linear-gradient(45deg, #fbeff3 25%, transparent 25%),
-    linear-gradient(-45deg, #fbeff3 25%, transparent 25%),
-    linear-gradient(45deg, transparent 75%, #fbeff3 75%),
-    linear-gradient(-45deg, transparent 75%, #fbeff3 75%);
-  background-size: 4px 4px;
-  background-position: 0 0, 0 2px, 2px -2px, -2px 0;
+    linear-gradient(to right, rgba(255, 255, 255, 0.55) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.55) 1px, transparent 1px);
+  background-size: 18px 18px;
 }
-body.mode-gate { background: #f8e7ee; }
-body.mode-intro .stage,
-body.mode-blog .stage { background-color: var(--paper); }
 
 #engine {
   position: absolute;
@@ -78,24 +77,19 @@ body.mode-blog .stage { background-color: var(--paper); }
 }
 
 .stage {
-  width: min(100%, var(--stage));
-  margin: 0 auto;
-  min-height: 100dvh;
+  width: min(100% - 16px, var(--stage));
+  margin: 8px auto 0;
+  min-height: calc(100dvh - 8px);
   position: relative;
+  background: #fff;
+  border-radius: 18px 18px 0 0;
+  box-shadow:
+    0 0 0 3px #fff,
+    0 0 0 6px #f3b4c6;
+  overflow: hidden;
 }
 
-@media (min-width: 600px) {
-  body.mode-intro .stage,
-  body.mode-blog .stage,
-  body.mode-artist .stage {
-    border-left: 1px solid #b7b7b7;
-    border-right: 1px solid #b7b7b7;
-    box-shadow: 0 0 0 1px #f7f7f7;
-  }
-  body.mode-blog .stage { border-color: #e3b7c4; box-shadow: none; }
-}
-
-.screen { display: none; min-height: 100dvh; }
+.screen { display: none; min-height: calc(100dvh - 8px); }
 .screen.on { display: block; }
 
 body.mode-intro:not(.has-player) .stage { padding-bottom: calc(var(--dock) + env(safe-area-inset-bottom)); }
@@ -166,8 +160,8 @@ body.has-player .stage { padding-bottom: calc(78px + env(safe-area-inset-bottom)
 
 #btn-skip {
   position: fixed;
-  top: calc(8px + env(safe-area-inset-top));
-  right: max(8px, calc(50% - var(--stage) / 2 + 8px));
+  top: calc(16px + env(safe-area-inset-top));
+  right: max(16px, calc(50% - var(--stage) / 2 + 16px));
   z-index: 70;
   height: 24px;
   padding: 0 8px;
@@ -501,7 +495,8 @@ body.ritual #dim { opacity: 0.82; pointer-events: auto; }
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(100%, var(--stage));
+  width: min(100% - 16px, var(--stage));
+  border-radius: 0 0 14px 14px;
   z-index: 20;
   display: flex;
   align-items: center;
@@ -581,20 +576,13 @@ body.ritual #dim { opacity: 0.82; pointer-events: auto; }
 
 /* ---------- gate ---------- */
 
-body.mode-gate {
-  background-color: #fbf4f6;
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 18px 18px;
-}
-
 #screen-gate.on {
   display: flex;
   align-items: center;
   justify-content: center;
-  min-height: 100dvh;
+  min-height: calc(100dvh - 8px);
   position: relative;
+  background: #fff7f9;
 }
 
 .grain {
@@ -634,11 +622,11 @@ body.mode-gate .crops { display: none; }
   width: min(100% - 28px, 420px);
   margin: 16px;
   padding: 22px 16px 26px;
-  background: #fffafb;
-  border: 3px double #e7a8bc;
-  outline: 1px solid #f3d5de;
-  outline-offset: 5px;
-  box-shadow: inset 0 1px 0 #fff;
+  background: #fff;
+  border: 2px solid #f3c3d0;
+  border-radius: 16px;
+  outline: none;
+  box-shadow: none;
 }
 
 .gate-logo {
@@ -706,15 +694,13 @@ body.mode-gate .crops { display: none; }
 
 /* ---------- blog ---------- */
 
-body.mode-blog .stage {
-  background-color: #fbf7f2;
-  background-image: radial-gradient(#e4d9cc 1.15px, transparent 1.25px);
+#screen-blog {
+  background-color: #fffaf8;
+  background-image: radial-gradient(#eddcd4 1.1px, transparent 1.2px);
   background-size: 14px 14px;
   --hand: "Gaegu", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", Dotum, sans-serif;
   --round: "NeoDunggeunmo", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", Dotum, sans-serif;
 }
-
-body.mode-artist .stage { background: #fff; }
 
 #bgm-strip {
   display: block;
@@ -722,7 +708,8 @@ body.mode-artist .stage { background: #fff; }
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(100%, var(--stage));
+  width: min(100% - 16px, var(--stage));
+  border-radius: 0 0 14px 14px;
   z-index: 21;
   height: calc(36px + env(safe-area-inset-bottom));
   padding-bottom: env(safe-area-inset-bottom);
@@ -807,7 +794,8 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 .blog-sub {
   margin: 0;
   font-family: var(--hand);
-  font-size: 16px;
+  font-size: 15px;
+  line-height: 1.35;
   letter-spacing: 0;
   color: #6d5a52;
 }
@@ -821,7 +809,9 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 
 .counter {
   display: flex;
-  border: 1px solid #b0b0b0;
+  border: 1px solid #f0c4d0;
+  border-radius: 8px;
+  overflow: hidden;
   background: #fff;
   font-family: "Courier New", ui-monospace, monospace;
   letter-spacing: 0;
@@ -1512,7 +1502,8 @@ body.skin-bugs .eq i { background: var(--bugs); }
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(100%, var(--stage));
+  width: min(100% - 16px, var(--stage));
+  border-radius: 0 0 14px 14px;
   z-index: 22;
   background: linear-gradient(to bottom, #5a5a5a, #2c2c2c 42%, #161616);
   border-top: 1px solid #7a7a7a;
