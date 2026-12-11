@@ -177,8 +177,8 @@ window.HIPREST = {
       members: ["jae-one", "kay-kayo"],
       src: "songs/JAE-ONE/콘크리트.mp3",
       duration: 219,
-      album: "",
-      year: "",
+      album: "Concrete - 싱글",
+      year: "2012",
     },
     {
       id: "plastic",
@@ -231,8 +231,8 @@ window.HIPREST = {
       members: ["sl00z", "m8bnot"],
       src: "songs/SL00Z/Ghost of Labels.mp3",
       duration: 194,
-      album: "",
-      year: "",
+      album: "SL00STBUSTERS",
+      year: "2011",
     },
   ],
 
