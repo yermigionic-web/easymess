@@ -195,8 +195,8 @@ window.HIPREST = {
       members: ["kay-kayo"],
       src: "songs/KAY KAYO/Rainforest.mp3",
       duration: 260,
-      album: "",
-      year: "",
+      album: "KAYO ISLAND",
+      year: "2011",
     },
     {
       id: "standby",
@@ -213,8 +213,8 @@ window.HIPREST = {
       members: ["m8bnot"],
       src: "songs/M8BNot/어항 (Maybe Bowl).mp3",
       duration: 209,
-      album: "",
-      year: "",
+      album: "we-R-not",
+      year: "2011",
     },
     {
       id: "allotrope",
