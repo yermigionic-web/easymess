@@ -238,7 +238,7 @@ window.HIPREST = {
   posts: [
     {
       id: "crew",
-      date: "2011.05.03 21:14",
+      date: "2011.05.14 21:14",
       title: "방가방가~!! 드뎌 7명 완전체 결성 완료★",
       image: "assets/lil-kelly-blog/blog-image-1.png",
       likes: 48,
