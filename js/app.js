@@ -327,7 +327,7 @@
     const body = el("div");
     const head = el("div");
     head.append(el("span", "cmt-id", "Lil Kelly"));
-    head.append(el("span", "cmt-when", "2012.04.14 23:58"));
+    head.append(el("span", "cmt-when", "2011.04.14 23:58"));
     head.append(document.createTextNode(" "));
     head.append(el("span", "cmt-ip", "121.167.***.***"));
     body.append(head);
