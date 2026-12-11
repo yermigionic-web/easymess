@@ -137,6 +137,18 @@
     return svg;
   }
 
+  function emSticker() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "em-sticker");
+    svg.setAttribute("viewBox", "0 0 64 58");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = [
+      '<path d="M32 50C14 37 6 27 9 17c3-9 14-10 23-1 9-9 20-8 23 1 3 10-5 20-23 33z" fill="#f7c2d0" stroke="#e07a93" stroke-width="1.6" stroke-linejoin="round"/>',
+      '<path d="M32 24.2l1.6 4.1 4.4.3-3.4 2.8 1.1 4.3L32 33.2l-3.7 2.5 1.1-4.3-3.4-2.8 4.4-.3z" fill="#fff8f6" stroke="#e07a93" stroke-width="0.9" stroke-linejoin="round"/>',
+    ].join("");
+    return svg;
+  }
+
   function doodle(kind) {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("class", "doodle");
@@ -433,7 +445,7 @@
     const em = document.createElement("img");
     em.src = "logo/easy-mess-logo.png";
     em.alt = "EASY MESS";
-    plate.append(em);
+    plate.append(em, emSticker());
     const idText = el("div");
     idText.append(el("p", "blog-kicker", "Prodigy Products"));
     idText.append(el("h1", null, "작업일지 ★"));

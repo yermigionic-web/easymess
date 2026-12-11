@@ -759,16 +759,29 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 
 .em-plate {
   flex: none;
-  width: 84px;
-  height: 84px;
-  background: #111;
-  border: 1px solid #000;
-  display: grid;
-  place-items: center;
-  box-shadow: inset 0 0 0 1px #333;
+  width: 86px;
+  background: none;
+  border: 0;
+  box-shadow: none;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
 }
 
-.em-plate img { width: 74px; height: 74px; object-fit: contain; }
+.em-plate img {
+  width: 86px;
+  height: 72px;
+  object-fit: contain;
+  display: block;
+  background: none;
+}
+
+.em-sticker {
+  display: block;
+  width: 40px;
+  height: 36px;
+  margin-top: -10px;
+}
 
 .blog-kicker {
   margin: 0;
