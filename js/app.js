@@ -125,6 +125,33 @@
     return box;
   }
 
+  function maskingTape() {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "mask-tape");
+    svg.setAttribute("viewBox", "0 0 96 24");
+    svg.setAttribute("aria-hidden", "true");
+    svg.innerHTML = [
+      '<path d="M4 7c10-3 18 2 28-1s18-2 28 1 16 2 28-1l1 12c-10 2-18-2-28 1s-18 2-28-1-18-1-28 1z" fill="rgba(236,214,150,0.62)" stroke="rgba(168,138,70,0.32)"/>',
+      '<path d="M12 10h70M14 14h64" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>',
+    ].join("");
+    return svg;
+  }
+
+  function doodle(kind) {
+    const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+    svg.setAttribute("class", "doodle");
+    svg.setAttribute("viewBox", "0 0 32 32");
+    svg.setAttribute("aria-hidden", "true");
+    const marks = {
+      star: '<path d="M16 3.5l2.4 6.6 7.1.4-5.5 4.4 1.8 6.8L16 18.4l-5.8 3.3 1.8-6.8-5.5-4.4 7.1-.4z" fill="none" stroke="#e07a93" stroke-width="1.4" stroke-linejoin="round"/>',
+      spark: '<path d="M16 3v7M16 22v7M3 16h7M22 16h7M7 7l4.5 4.5M20.5 20.5 25 25M25 7l-4.5 4.5M11.5 20.5 7 25" fill="none" stroke="#d4a017" stroke-width="1.4" stroke-linecap="round"/>',
+      note: '<path d="M13 24.5a3.2 3.2 0 1 1-1.6-2.8V7.5l13-3v13.2" fill="none" stroke="#5d6d8a" stroke-width="1.5" stroke-linejoin="round"/><circle cx="24.4" cy="17.6" r="3.2" fill="none" stroke="#5d6d8a" stroke-width="1.5"/>',
+      mini: '<rect x="3" y="9" width="26" height="15" rx="1.5" fill="none" stroke="#6a6a6a" stroke-width="1.3"/><circle cx="11" cy="16.5" r="3" fill="none" stroke="#6a6a6a" stroke-width="1.2"/><circle cx="21" cy="16.5" r="3" fill="none" stroke="#6a6a6a" stroke-width="1.2"/><path d="M14 16.5h4" stroke="#6a6a6a" stroke-width="1.2"/>',
+    };
+    svg.innerHTML = marks[kind] || marks.star;
+    return svg;
+  }
+
   function photoIcon() {
     const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
     svg.setAttribute("viewBox", "0 0 64 64");
@@ -471,13 +498,16 @@
     tape.id = "panel-tape";
     tape.append(cassette());
 
+    const doodleKinds = ["star", "note", "spark", "mini"];
     H.posts.forEach(function (post, postIndex) {
       const card = el("article", "post-card");
+      card.append(doodle(doodleKinds[postIndex % doodleKinds.length]));
       card.append(el("p", "post-date", post.date));
       card.append(el("h2", null, post.title));
       const print = el("div", "print");
-      print.append(el("i", "tape tape-l"), el("i", "tape tape-r"));
+      print.append(maskingTape());
       const photo = el("div", "post-photo");
+      // images/posts/*.jpg : 기울어진 폴라로이드 칸. 파일을 올리면 이 프레임 위에 깔린다.
       photo.setAttribute("data-image", post.image);
       photo.append(photoIcon(), viewfinder(stampOf(post.date)));
       print.append(photo, el("p", "polaroid-cap", post.date.slice(0, 10)));

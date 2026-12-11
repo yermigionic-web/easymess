@@ -345,7 +345,13 @@ body:not(.mode-intro) #btn-skip { display: none; }
 }
 
 .cmt:first-child { border-top: 0; }
-.cmt.just-posted { background: #fff8d6; }
+.cmt.just-posted { background: #fff6f2; }
+.cmt.just-posted p {
+  font-family: "Gaegu", "Apple SD Gothic Neo", "Malgun Gothic", Dotum, sans-serif;
+  font-size: 17px;
+  letter-spacing: 0;
+  line-height: 1.55;
+}
 
 .cmt-av {
   width: 36px;
@@ -701,11 +707,11 @@ body.mode-gate .crops { display: none; }
 /* ---------- blog ---------- */
 
 body.mode-blog .stage {
-  background-color: #fbf4f6;
-  background-image:
-    linear-gradient(to right, var(--grid) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--grid) 1px, transparent 1px);
-  background-size: 16px 16px;
+  background-color: #fbf7f2;
+  background-image: radial-gradient(#e4d9cc 1.15px, transparent 1.25px);
+  background-size: 14px 14px;
+  --hand: "Gaegu", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", Dotum, sans-serif;
+  --round: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", "맑은 고딕", Dotum, sans-serif;
 }
 
 body.mode-artist .stage { background: #fff; }
@@ -760,7 +766,7 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
   display: flex;
   gap: 10px;
   padding: 12px 12px 8px;
-  background: var(--paper);
+  background: transparent;
   align-items: center;
 }
 
@@ -789,18 +795,27 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 
 .blog-id h1 {
   margin: 1px 0 2px;
-  font-size: 26px;
-  letter-spacing: -0.09em;
-  line-height: 1.05;
+  font-family: var(--round);
+  font-size: 34px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1;
+  color: #3a2a2e;
 }
 
-.blog-sub { margin: 0; font-size: 12px; color: #666; }
+.blog-sub {
+  margin: 0;
+  font-family: var(--hand);
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #6d5a52;
+}
 
 .blog-tools {
   display: flex;
   justify-content: flex-end;
   padding: 0 12px 8px;
-  background: var(--paper);
+  background: transparent;
 }
 
 .counter {
@@ -910,96 +925,128 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 
 .tabs {
   display: flex;
-  gap: 3px;
-  padding: 0 8px;
-  background: var(--paper);
+  gap: 6px;
+  padding: 4px 12px 0;
+  background: transparent;
   align-items: flex-end;
 }
 
 .tabs button {
-  border-style: solid;
-  border-width: 1px 1px 0;
-  border-color: #fff #a89098 #a89098 #fff;
-  background: linear-gradient(#fff, #f3d5de);
-  padding: 7px 14px 6px;
-  font-size: 12px;
-  font-weight: 700;
-  color: #444;
-  border-radius: 0;
+  border: 1.5px dashed #c8c2b6;
+  border-bottom-color: transparent;
+  background: rgba(255, 255, 255, 0.72);
+  padding: 4px 16px 2px;
+  font-family: var(--round);
+  font-size: 20px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #6a534c;
+  border-radius: 12px 12px 0 0;
   position: relative;
   top: 1px;
 }
 
 .tabs button[aria-selected="true"] {
   background: #fff;
-  color: #111;
+  color: #3a2a2e;
   z-index: 1;
-  padding-bottom: 7px;
+  border-bottom-color: #fff;
+  padding-bottom: 4px;
 }
 
 .panel {
   display: none;
-  background: rgba(255, 250, 251, 0.92);
-  border-top: 1px solid #c9a3b0;
+  background: transparent;
+  border-top: 0;
   min-height: 50vh;
+}
+
+#panel-tape {
+  margin: 10px 12px 18px;
+  background: #fff;
+  border: 1.5px dashed #c8c2b6;
+  border-radius: 14px;
+  overflow: hidden;
 }
 
 .panel.on { display: block; }
 
 .post-card {
-  padding: 14px 12px 12px;
-  border-bottom: 1px dashed var(--dash);
+  position: relative;
+  margin: 12px 12px 0;
+  padding: 14px 14px 12px;
+  background: #fff;
+  border: 1.5px dashed #c8c2b6;
+  border-radius: 14px;
 }
 
 .post-date {
   margin: 0;
-  font-family: "Courier New", ui-monospace, monospace;
-  font-size: 11px;
+  font-family: var(--hand);
+  font-size: 15px;
   color: #8a6a74;
   letter-spacing: 0;
 }
 .post-card h2 {
-  margin: 2px 0 8px;
-  font-size: 16px;
-  letter-spacing: -0.07em;
-  font-weight: 800;
+  margin: 0 0 8px;
+  padding-right: 30px;
+  font-family: var(--round);
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.15;
+  color: #3a2a2e;
 }
 
 .print {
   position: relative;
-  background-color: #f6efe6;
-  background-image: repeating-linear-gradient(
-    0deg,
-    rgba(90, 60, 40, 0.045) 0 1px,
-    transparent 1px 3px
-  );
-  border: 1px solid #e4d3c4;
-  padding: 16px 8px 6px;
-  box-shadow: inset 0 1px 0 #fff, 0 1px 1px rgba(80, 40, 50, 0.08);
+  margin: 10px 6px 12px;
+  background: #fffdfb;
+  border: 1px solid #efe6dc;
+  padding: 12px 8px 4px;
+  box-shadow: 0 2px 0 rgba(90, 70, 50, 0.05);
+  transform: rotate(-1deg);
 }
 
-.tape {
+.mask-tape {
   position: absolute;
-  z-index: 4;
-  width: 58px;
-  height: 16px;
-  background: rgba(226, 206, 140, 0.55);
-  border: 1px solid rgba(160, 130, 60, 0.28);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.45);
+  z-index: 5;
+  top: -9px;
+  left: 50%;
+  width: 92px;
+  height: 22px;
+  transform: translateX(-50%) rotate(-3deg);
   pointer-events: none;
 }
 
-.tape-l { top: 4px; left: 16px; transform: rotate(-8deg); }
-.tape-r { top: 6px; right: 18px; transform: rotate(7deg); }
-
 .polaroid-cap {
-  margin: 7px 0 2px;
+  margin: 6px 0 2px;
   text-align: center;
-  font-family: "Courier New", ui-monospace, monospace;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  color: #4a3a36;
+  font-family: var(--hand);
+  font-size: 16px;
+  letter-spacing: 0;
+  color: #5c463c;
 }
+
+.doodle {
+  position: absolute;
+  z-index: 2;
+  width: 28px;
+  height: 28px;
+  top: 10px;
+  right: 10px;
+  pointer-events: none;
+}
+
+.post-card:nth-child(2n) .doodle {
+  top: auto;
+  right: auto;
+  bottom: 12px;
+  left: 12px;
+  transform: rotate(-8deg);
+}
+
+.post-card:nth-child(2n + 1) .doodle { transform: rotate(6deg); }
 
 .vf {
   position: absolute;
@@ -1094,10 +1141,11 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 
 .post-copy {
   margin: 8px 0 0;
-  font-size: 12px;
-  line-height: 1.7;
-  letter-spacing: -0.5px;
-  color: #333;
+  font-family: var(--hand);
+  font-size: 17px;
+  line-height: 1.65;
+  letter-spacing: 0;
+  color: #3a2e2a;
   white-space: pre-wrap;
 }
 
@@ -1113,9 +1161,19 @@ a.mem {
 
 a.mem:active { background: #ffd000; }
 
-.tagline { margin-top: 8px; font-size: 12px; line-height: 1.7; }
-.tagline .tag { margin-right: 6px; color: #3b5998; text-decoration: none; }
-.tagline a.tag { font-weight: 800; }
+.tagline { margin-top: 8px; font-size: 16px; line-height: 1.6; }
+.tagline .tag {
+  margin-right: 6px;
+  font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", Dotum, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  color: #c45b78;
+  text-decoration: none;
+  background: none;
+  border-bottom: 0;
+}
+.tagline a.tag { font-weight: 400; }
 
 .post-foot {
   margin-top: 8px;
@@ -1124,18 +1182,32 @@ a.mem:active { background: #ffd000; }
 }
 
 .like {
-  height: 26px;
-  font-size: 12px;
-  font-weight: 700;
+  height: auto;
+  padding: 4px 12px;
+  font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", Dotum, sans-serif;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  border-radius: 999px;
+  border: 1.5px dashed #c8c2b6;
+  background: #fff;
+  box-shadow: none;
 }
 
 .diary-more {
   display: block;
   width: calc(100% - 24px);
-  margin: 12px;
-  height: 36px;
-  font-weight: 800;
-  font-size: 13px;
+  margin: 14px 12px;
+  height: auto;
+  padding: 8px 12px;
+  font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", Dotum, sans-serif;
+  font-weight: 400;
+  font-size: 18px;
+  letter-spacing: 0;
+  border-radius: 999px;
+  border: 1.5px dashed #c8c2b6;
+  background: #fff;
+  box-shadow: none;
 }
 
 .tape-head {
@@ -1154,8 +1226,10 @@ a.mem:active { background: #ffd000; }
 
 .tape-head h2 {
   margin: 2px 0;
-  font-size: 20px;
-  letter-spacing: -0.08em;
+  font-family: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", Dotum, sans-serif;
+  font-size: 24px;
+  font-weight: 400;
+  letter-spacing: 0;
 }
 
 .tape-head p { margin: 0; font-size: 12px; color: #666; }
@@ -1233,9 +1307,11 @@ body.skin-bugs .eq i { background: var(--bugs); }
 
 .blog-foot {
   padding: 16px 12px 28px;
-  font-size: 11px;
-  color: #888;
-  background: var(--paper);
+  font-family: "Gaegu", "Apple SD Gothic Neo", "Malgun Gothic", Dotum, sans-serif;
+  font-size: 15px;
+  letter-spacing: 0;
+  color: #8a746c;
+  background: transparent;
   text-align: center;
   line-height: 1.6;
 }
