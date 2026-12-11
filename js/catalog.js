@@ -3,24 +3,23 @@
    나이·한 줄 소개는 members[].age / line.
    가사는 js/lyrics.js.
 
-   나중에 올릴 이미지 (외부 주소 사용 금지, 이 경로에 파일을 두면 자동으로 채워진다)
-   - images/slooz_janok.png
+   이미지는 assets/ 에 있다. 외부 주소는 쓰지 않는다.
+   - assets/sl00z-hiphopplayer.png
        인트로 자녹 정지 이미지. 재생 버튼 뒤에 깔린다.
-   - images/profiles/jae-one.jpg
-   - images/profiles/lil-kelly.jpg
-   - images/profiles/taphe-plus.jpg
-   - images/profiles/jary-mane.jpg
-   - images/profiles/sl00z.jpg
-   - images/profiles/kay-kayo.jpg
-   - images/profiles/m8bnot.jpg
-       2012년 프로필. 블로그 스냅과 다른 사진.
-   - images/posts/01-crew.jpg
-   - images/posts/02-sl00z.jpg
-   - images/posts/03-kay-kayo.jpg
-   - images/posts/04-jae-taphe.jpg
-   - images/posts/05-jary-mane.jpg
-   - images/posts/06-m8bnot.jpg
-       릴 켈리 시점의 작업실 스냅. 포스트당 1장.
+   - assets/karugs-profiles/jae-one-karugs.png
+   - assets/karugs-profiles/lilkelly-karugs.png
+   - assets/karugs-profiles/taphe+-karugs.png
+   - assets/karugs-profiles/jarymane-karugs.png
+   - assets/karugs-profiles/sl00z-karugs.png
+   - assets/karugs-profiles/kaykayo-karugs.png
+   - assets/karugs-profiles/m8bnot-karugs.png
+       Karugs 프로필.
+   - assets/lil-kelly-blog/blog-image-1.png … blog-image-6.png
+       릴 켈리 작업일지. 포스트 순서대로 1장.
+   - assets/easy-mess-demo-cd.png
+       ENTER 화면의 EASY MESS 마크.
+   - assets/easy-mess-mixtape.png
+       믹스테잎 탭 카세트.
 */
 window.HIPREST = {
   bgmId: "allotrope",
@@ -36,7 +35,7 @@ window.HIPREST = {
       skin: "melon",
       mark: "J",
       fans: 328,
-      profile: "images/profiles/jae-one.jpg",
+      profile: "assets/karugs-profiles/jae-one-karugs.png",
     },
     {
       id: "lil-kelly",
@@ -47,7 +46,7 @@ window.HIPREST = {
       skin: "bugs",
       mark: "K",
       fans: 512,
-      profile: "images/profiles/lil-kelly.jpg",
+      profile: "assets/karugs-profiles/lilkelly-karugs.png",
     },
     {
       id: "taphe-plus",
@@ -58,7 +57,7 @@ window.HIPREST = {
       skin: "melon",
       mark: "T",
       fans: 276,
-      profile: "images/profiles/taphe-plus.jpg",
+      profile: "assets/karugs-profiles/taphe+-karugs.png",
     },
     {
       id: "jary-mane",
@@ -69,7 +68,7 @@ window.HIPREST = {
       skin: "bugs",
       mark: "M",
       fans: 301,
-      profile: "images/profiles/jary-mane.jpg",
+      profile: "assets/karugs-profiles/jarymane-karugs.png",
     },
     {
       id: "sl00z",
@@ -80,7 +79,7 @@ window.HIPREST = {
       skin: "melon",
       mark: "S",
       fans: 447,
-      profile: "images/profiles/sl00z.jpg",
+      profile: "assets/karugs-profiles/sl00z-karugs.png",
     },
     {
       id: "kay-kayo",
@@ -91,7 +90,7 @@ window.HIPREST = {
       skin: "bugs",
       mark: "K",
       fans: 389,
-      profile: "images/profiles/kay-kayo.jpg",
+      profile: "assets/karugs-profiles/kaykayo-karugs.png",
     },
     {
       id: "m8bnot",
@@ -102,7 +101,7 @@ window.HIPREST = {
       skin: "melon",
       mark: "M",
       fans: 264,
-      profile: "images/profiles/m8bnot.jpg",
+      profile: "assets/karugs-profiles/m8bnot-karugs.png",
     },
   ],
 
@@ -241,7 +240,7 @@ window.HIPREST = {
       id: "crew",
       date: "2011.05.03 21:14",
       title: "방가방가~!! 드뎌 7명 완전체 결성 완료★",
-      image: "images/posts/01-crew.jpg",
+      image: "assets/lil-kelly-blog/blog-image-1.png",
       likes: 48,
       lines: [
         [{ t: "OMG!! 드뎌 울 레이블 첫 크루 @EASY MESS 멤버 7명이 다 모였음!! ㅠㅠ 감격 그 자체..." }],
@@ -259,7 +258,7 @@ window.HIPREST = {
       id: "sl00z",
       date: "2011.05.19 19:08",
       title: "자녹게에서 모셔온 울 막내 천재... 근데 지못미 ㅠㅠ",
-      image: "images/posts/02-sl00z.jpg",
+      image: "assets/lil-kelly-blog/blog-image-2.png",
       likes: 36,
       lines: [
         [{ t: "자녹게 뒤지다가 사운드가 너무 쇼킹해서 내가 직접 스카우트해 온 " }, { m: "sl00z" }, { t: " 도원이!!" }],
@@ -277,7 +276,7 @@ window.HIPREST = {
       id: "kay",
       date: "2011.06.08 18:42",
       title: "페북 스타에서 홍대 무대 씹어먹는 완소 에너지★",
-      image: "images/posts/03-kay-kayo.jpg",
+      image: "assets/lil-kelly-blog/blog-image-3.png",
       likes: 29,
       lines: [
         [{ t: "울 크루 공식 분위기 메이커 " }, { m: "kay-kayo" }, { t: " 들이!!" }],
@@ -295,7 +294,7 @@ window.HIPREST = {
       id: "pillars",
       date: "2011.07.14 02:11",
       title: "울 크루 기둥 맏언니 라인!! 고생이 많다 얘들아 ㅠㅠ",
-      image: "images/posts/04-jae-taphe.jpg",
+      image: "assets/lil-kelly-blog/blog-image-4.png",
       likes: 33,
       lines: [
         [{ t: "우리 반지하 실질적 가장 " }, { m: "jae-one" }, { t: " 재인이랑, 천재 프로듀서이자 보컬 " }, { m: "taphe-plus" }, { t: " 이수!!" }],
@@ -313,7 +312,7 @@ window.HIPREST = {
       id: "jary",
       date: "2011.08.02 23:40",
       title: "10년 앞서가는 일렉트로 냉미녀... 근데 말 좀 예쁘게 하삼!!",
-      image: "images/posts/05-jary-mane.jpg",
+      image: "assets/lil-kelly-blog/blog-image-5.png",
       likes: 27,
       lines: [
         [{ t: "처음 트랙 듣고 LA 클럽 온 줄 알았던 " }, { m: "jary-mane" }, { t: " 찬란이!!" }],
@@ -331,7 +330,7 @@ window.HIPREST = {
       id: "solbi",
       date: "2011.08.25 16:05",
       title: "4차원 몽환 너드 소녀 솔비의 마이웨이 세계★",
-      image: "images/posts/06-m8bnot.jpg",
+      image: "assets/lil-kelly-blog/blog-image-6.png",
       likes: 22,
       lines: [
         [{ t: "헤드폰 딱 끼고 해외 블로그만 파고드는 울 크루 4차원 " }, { m: "m8bnot" }, { t: " 솔비!!" }],

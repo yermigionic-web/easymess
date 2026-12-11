@@ -106,22 +106,10 @@
 
   function cassette() {
     const box = el("div", "cassette");
-    box.setAttribute("aria-hidden", "true");
-    box.innerHTML = [
-      '<svg viewBox="0 0 108 64">',
-      '<rect x="1" y="1" width="106" height="62" fill="#f4f4f6" stroke="#222"/>',
-      '<rect x="8" y="10" width="92" height="28" fill="#1c1c1c"/>',
-      '<circle cx="32" cy="24" r="9" fill="none" stroke="#d8d8d8" stroke-width="2"/>',
-      '<circle cx="76" cy="24" r="9" fill="none" stroke="#d8d8d8" stroke-width="2"/>',
-      '<circle cx="32" cy="24" r="2" fill="#d8d8d8"/>',
-      '<circle cx="76" cy="24" r="2" fill="#d8d8d8"/>',
-      '<path d="M41 24 H67" stroke="#888" stroke-width="2"/>',
-      '<rect x="24" y="44" width="60" height="10" fill="#fff" stroke="#222"/>',
-      '<text x="54" y="52" text-anchor="middle" font-family="Courier New, monospace" font-size="7" fill="#222">EASY MESS</text>',
-      "</svg>",
-    ].join("");
-    const note = el("span", null, "MIXTAPE '12");
-    box.append(note);
+    const img = document.createElement("img");
+    img.src = "assets/easy-mess-mixtape.png";
+    img.alt = "EASY MESS MIXTAPE";
+    box.append(img);
     return box;
   }
 
@@ -524,7 +512,7 @@
       const print = el("div", "print");
       print.append(maskingTape());
       const photo = el("div", "post-photo");
-      // images/posts/*.jpg : 기울어진 폴라로이드 칸. 파일을 올리면 이 프레임 위에 깔린다.
+      // assets/lil-kelly-blog/blog-image-*.png : 기울어진 폴라로이드 칸.
       photo.setAttribute("data-image", post.image);
       photo.append(photoIcon(), viewfinder(stampOf(post.date)));
       print.append(photo, el("p", "polaroid-cap", post.date.slice(0, 10)));
@@ -947,8 +935,8 @@
     still.classList.add("has-image");
     still.insertBefore(shot, still.firstChild);
   };
-  /* images/slooz_janok.png */
-  shot.src = "images/slooz_janok.png";
+  /* assets/sl00z-hiphopplayer.png */
+  shot.src = "assets/sl00z-hiphopplayer.png";
 
   Bus.on(function () { syncChrome(); });
 
