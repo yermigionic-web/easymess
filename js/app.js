@@ -435,10 +435,11 @@
     em.alt = "EASY MESS";
     plate.append(em);
     const idText = el("div");
-    idText.append(el("p", "blog-kicker", "PRODIGY PRODUCTS"));
-    idText.append(el("h1", null, "작업일지"));
-    idText.append(el("p", "blog-sub", "EASY MESS · by Lil Kelly · 합정 반지하"));
+    idText.append(el("p", "blog-kicker", "Prodigy Products"));
+    idText.append(el("h1", null, "작업일지 ★"));
+    idText.append(el("p", "blog-sub", "(by Lil Kelly)"));
     idRow.append(plate, idText);
+    const hello = el("p", "blog-hello", "합정 반지하에서 시작하는 우리 이쥐메스 애기들의 리얼 스토리~!! 다들 열작 열공 하삼^^* Welcome to our crib, Sunshine! ♡");
 
     const tools = el("div", "blog-tools");
     const counter = el("div", "counter");
@@ -541,6 +542,15 @@
       like.textContent = "공감 " + post.likes;
       foot.append(like);
       card.append(foot);
+      if (post.replies && post.replies.length) {
+        const thread = el("div", "replies");
+        post.replies.forEach(function (reply) {
+          const row = el("p", "reply");
+          row.append(memberLink(reply.m), document.createTextNode("  " + reply.t));
+          thread.append(row);
+        });
+        card.append(thread);
+      }
       diary.append(card);
       mountImage(photo);
     });
@@ -565,7 +575,7 @@
     foot.append(document.createElement("br"));
     foot.append(document.createTextNode("무단복제 금지. 스피커 볼륨 주의."));
 
-    blog.append(bar, idRow, tools, bgm, tabs, diary, tape, foot);
+    blog.append(bar, idRow, hello, tools, bgm, tabs, diary, tape, foot);
     setTab(state.tab);
 
     tabs.addEventListener("click", function (event) {

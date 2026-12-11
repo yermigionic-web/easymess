@@ -800,6 +800,15 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
   color: #6d5a52;
 }
 
+.blog-hello {
+  margin: 0 12px 8px;
+  font-family: var(--hand);
+  font-size: 16px;
+  line-height: 1.55;
+  letter-spacing: 0;
+  color: #5c463c;
+}
+
 .blog-tools {
   display: flex;
   justify-content: flex-end;
@@ -1174,6 +1183,23 @@ a.mem:active { background: #ffd000; }
   display: flex;
   justify-content: flex-end;
 }
+
+.replies {
+  margin-top: 10px;
+  padding-top: 8px;
+  border-top: 1px dashed #c8c2b6;
+}
+
+.reply {
+  margin: 0 0 6px;
+  font-family: var(--hand);
+  font-size: 15px;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: #3a2e2a;
+}
+
+.reply .mem { font-size: 15px; }
 
 .like {
   height: auto;
