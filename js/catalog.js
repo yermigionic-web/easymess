@@ -132,8 +132,8 @@ window.HIPREST = {
       members: ["taphe-plus"],
       src: "songs/taphe+/깜빡이네.mp3",
       duration: 255,
-      album: "",
-      year: "",
+      album: "Mrs.Leave",
+      year: "2010",
     },
     {
       id: "autopilot",
@@ -222,8 +222,8 @@ window.HIPREST = {
       members: ["sl00z"],
       src: "songs/SL00Z/ALL0TR0PE.mp3",
       duration: 251,
-      album: "",
-      year: "",
+      album: "EASY MESS Compilations vol.1",
+      year: "2012",
     },
     {
       id: "ghost",
