@@ -119,12 +119,12 @@ window.HIPREST = {
     },
     {
       id: "free-drinks",
-      title: "FREE DRINKS",
+      title: "FREE DRINKS!",
       members: ["lil-kelly"],
       src: "songs/Lil Kelly/FREE DRINKS.mp3",
       duration: 200,
-      album: "",
-      year: "",
+      album: "미카엘라",
+      year: "2007",
     },
     {
       id: "blinker",
@@ -168,8 +168,8 @@ window.HIPREST = {
       members: ["jae-one", "taphe-plus"],
       src: "songs/JAE-ONE/막차.mp3",
       duration: 218,
-      album: "",
-      year: "",
+      album: "Everything in Seoul",
+      year: "2012",
     },
     {
       id: "concrete",
