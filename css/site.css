@@ -50,7 +50,7 @@ a { color: #1a3c86; }
 ::selection { background: #ffe56a; color: #111; }
 
 body.mode-intro { background: #dcdcdc; }
-body.mode-gate { background: #c9a62e; }
+body.mode-gate { background: #141414; }
 body.mode-blog { background: #c9c1ae; }
 body.mode-artist { background: #ececec; }
 
@@ -240,23 +240,33 @@ body:not(.mode-intro) #btn-skip { display: none; }
   position: relative;
   margin: 10px 0 8px;
   aspect-ratio: 16 / 9;
-  background: #1c1814;
-  border: 1px solid #8d8d8d;
+  background: #1e1e1e;
+  border: 1px solid #3a3a3a;
   overflow: hidden;
   cursor: pointer;
 }
 
-.still .art,
 .still img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  z-index: 1;
 }
 
-.still img { object-fit: cover; z-index: 1; }
-.still .art { z-index: 0; display: block; }
-.still.has-image .art { display: none; }
+.ph-icon {
+  position: absolute;
+  left: 50%;
+  top: 22%;
+  width: 56px;
+  height: 56px;
+  transform: translate(-50%, -50%);
+  z-index: 0;
+  pointer-events: none;
+}
+
+.still.has-image .ph-icon { display: none; }
 
 .big-play {
   position: absolute;
@@ -549,13 +559,7 @@ body.ritual #dim { opacity: 0.82; pointer-events: auto; }
 /* ---------- gate ---------- */
 
 body.mode-gate {
-  background-color: #d2ad32;
-  background-image:
-    linear-gradient(180deg, rgba(255, 248, 210, 0.28), rgba(90, 60, 0, 0.08) 42%, rgba(70, 45, 0, 0.16)),
-    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0 2px, transparent 2px 6px),
-    repeating-linear-gradient(0deg, rgba(80, 50, 0, 0.05) 0 1px, transparent 1px 14px),
-    repeating-linear-gradient(90deg, transparent 0 71px, rgba(90, 55, 0, 0.28) 71px 73px),
-    repeating-linear-gradient(0deg, transparent 0 71px, rgba(90, 55, 0, 0.28) 71px 73px);
+  background: #141414;
 }
 
 #screen-gate.on {
@@ -578,22 +582,27 @@ body.mode-gate {
   mix-blend-mode: multiply;
 }
 
-body.mode-gate .grain { display: block; }
-
-body.mode-gate::after {
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 1;
-  opacity: 0.45;
-  mix-blend-mode: multiply;
-  background-image:
-    radial-gradient(rgba(20, 10, 0, 0.55) 0.6px, transparent 0.7px),
-    radial-gradient(rgba(255, 255, 255, 0.35) 0.5px, transparent 0.65px);
-  background-size: 3px 3px, 7px 5px;
-  background-position: 0 0, 1px 2px;
+body.mode-gate .grain {
+  display: block;
+  opacity: 0.28;
+  mix-blend-mode: overlay;
 }
+
+.crops { display: none; }
+body.mode-gate .crops { display: block; }
+
+.crop {
+  position: fixed;
+  z-index: 3;
+  width: 16px;
+  height: 16px;
+  pointer-events: none;
+}
+
+.crop.tl { top: calc(12px + env(safe-area-inset-top)); left: 12px; border-top: 1px solid #6e6e6e; border-left: 1px solid #6e6e6e; }
+.crop.tr { top: calc(12px + env(safe-area-inset-top)); right: 12px; border-top: 1px solid #6e6e6e; border-right: 1px solid #6e6e6e; }
+.crop.bl { bottom: calc(12px + env(safe-area-inset-bottom)); left: 12px; border-bottom: 1px solid #6e6e6e; border-left: 1px solid #6e6e6e; }
+.crop.br { bottom: calc(12px + env(safe-area-inset-bottom)); right: 12px; border-bottom: 1px solid #6e6e6e; border-right: 1px solid #6e6e6e; }
 
 .gate-inner {
   position: relative;
@@ -608,21 +617,20 @@ body.mode-gate::after {
   height: auto;
   display: block;
   margin: 0 auto;
-  transform: rotate(-0.5deg);
-  filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.28));
+  transform: rotate(-0.4deg);
 }
 
 .gate-since {
   margin: 18px 0 16px;
   font-size: 10px;
   letter-spacing: 0.18em;
-  color: #3a2a08;
+  color: #8d8d8d;
   font-weight: 700;
 }
 
 #btn-enter {
   appearance: none;
-  border: 1px solid #1a1a1a;
+  border: 1px solid #3a3a3a;
   background: linear-gradient(to bottom, #2c2c2c, #0c0c0c);
   color: #f3e2a4;
   font-weight: 800;
@@ -631,7 +639,7 @@ body.mode-gate::after {
   padding: 14px 28px 14px 36px;
   border-radius: 2px;
   text-indent: 0.42em;
-  box-shadow: inset 0 1px 0 #6a6a6a, 0 3px 0 #6a5014, 0 4px 0 #1a1204;
+  box-shadow: inset 0 1px 0 #6a6a6a, 0 1px 0 #000;
 }
 
 #btn-enter:active {
@@ -894,20 +902,27 @@ body.has-bgm .stage { padding-bottom: calc(40px + env(safe-area-inset-bottom)); 
 .post-photo {
   position: relative;
   aspect-ratio: 4 / 3;
-  background: #ddd4c4;
+  background: #1e1e1e;
   overflow: hidden;
 }
 
-.post-photo .sketch,
 .post-photo img {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
+  object-fit: cover;
+  z-index: 1;
 }
 
-.post-photo img { object-fit: cover; z-index: 1; }
-.post-photo.has-image .sketch { display: none; }
+.post-photo .ph-icon {
+  width: 72px;
+  height: 72px;
+  top: 50%;
+  transform: translate(-50%, -50%);
+}
+
+.post-photo.has-image .ph-icon { display: none; }
 
 .post-copy {
   margin: 8px 0 0;
