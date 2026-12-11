@@ -1563,9 +1563,43 @@ body.skin-bugs .eq i { background: var(--bugs); }
   color: inherit;
   text-align: left;
 }
-.p-title { font-size: 13px; font-weight: 800; }
-.p-artist { display: block; margin: 0; font-size: 11px; color: #c8c8c8; }
+.p-title {
+  font-size: 13px;
+  font-weight: 800;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.p-artist {
+  display: block;
+  margin: 0;
+  font-size: 11px;
+  color: #c8c8c8;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
 .lyric-btn { height: 28px; flex: none; font-size: 12px; font-weight: 800; padding: 0 8px; }
+
+.p-repeat { display: flex; gap: 4px; flex: none; }
+.repeat-btn {
+  height: 28px;
+  padding: 0 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  font-size: 9px;
+  letter-spacing: 0;
+}
+.repeat-btn b { font-size: 9px; font-weight: 800; line-height: 1; }
+.repeat-ico { width: 13px; height: 13px; display: block; flex: none; }
+.repeat-btn.is-on {
+  background: linear-gradient(to bottom, #d5d5d5, #ececec);
+  box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.35);
+  transform: translateY(1px);
+}
+.player.skin-melon .repeat-btn.is-on { color: #067a28; }
+.player.skin-bugs .repeat-btn.is-on { color: #c42312; }
 
 .player .seek { margin-top: 6px; }
 .player.skin-melon .seek > i { background: linear-gradient(#7cf59a, var(--melon-deep)); }
