@@ -13,6 +13,10 @@
   let mode = null;
   let trackId = null;
   let queue = [];
+  let baseQueue = [];
+  let repeat = "off";
+  let repeatArtistId = null;
+  let contextArtist = null;
   let bgmVolume = H.bgmVolume;
   let bgmTime = 0;
   const listeners = new Set();
@@ -125,12 +129,37 @@
     emit();
   }
 
-  function playTrack(id, nextQueue) {
+  function artistIds(id) {
+    return H.tracks.filter(function (t) { return t.members.indexOf(id) !== -1; }).map(function (t) { return t.id; });
+  }
+
+  function pickArtist(track) {
+    if (contextArtist && track.members.indexOf(contextArtist) !== -1) return contextArtist;
+    if (repeatArtistId && track.members.indexOf(repeatArtistId) !== -1) return repeatArtistId;
+    return track.members[0];
+  }
+
+  function lockArtistQueue(track) {
+    if (!track) return;
+    repeatArtistId = pickArtist(track);
+    const ids = artistIds(repeatArtistId);
+    if (ids.length) queue = ids;
+  }
+
+  function applyRepeatLoop() {
+    if (mode === "track") audio.loop = repeat === "one";
+  }
+
+  function playTrack(id, nextQueue, keepBase) {
     userActivate();
     const track = getTrack(id);
     if (!track) return;
+    if (!keepBase && nextQueue && nextQueue.length) baseQueue = nextQueue.slice();
+    if (!baseQueue.length) baseQueue = H.tracks.map(function (t) { return t.id; });
     if (mode === "track" && trackId === id) {
-      if (nextQueue && nextQueue.length) queue = nextQueue.slice();
+      queue = baseQueue.slice();
+      if (repeat === "artist") lockArtistQueue(track);
+      applyRepeatLoop();
       if (audio.paused) {
         applyLevel(1);
         safePlay();
@@ -143,13 +172,38 @@
     rememberBgm();
     audio.pause();
     audio.loop = false;
-    queue = (nextQueue && nextQueue.length ? nextQueue : H.tracks.map(function (t) { return t.id; })).slice();
+    queue = baseQueue.slice();
     trackId = id;
     mode = "track";
+    if (repeat === "artist") lockArtistQueue(track);
+    applyRepeatLoop();
     audio.src = assetUrl(track.src);
     applyLevel(1);
     safePlay();
     emit();
+  }
+
+  function setRepeat(next) {
+    repeat = repeat === next ? "off" : next;
+    if (repeat !== "artist") repeatArtistId = null;
+    if (mode === "track") {
+      const track = getTrack(trackId);
+      if (repeat === "artist" && track) lockArtistQueue(track);
+      else if (baseQueue.length) queue = baseQueue.slice();
+      applyRepeatLoop();
+    }
+    emit();
+  }
+
+  function setContextArtist(id) {
+    contextArtist = id || null;
+    if (repeat === "artist" && mode === "track") {
+      const track = getTrack(trackId);
+      if (track && contextArtist && track.members.indexOf(contextArtist) !== -1) {
+        lockArtistQueue(track);
+        emit();
+      }
+    }
   }
 
   function toggleTrack() {
@@ -168,10 +222,11 @@
 
   function step(dir) {
     if (mode !== "track" || !queue.length) return;
-    const i = queue.indexOf(trackId);
-    const n = i + dir;
-    if (n < 0 || n >= queue.length) return;
-    playTrack(queue[n], queue);
+    const i = Math.max(0, queue.indexOf(trackId));
+    let n = i + dir;
+    if (repeat === "artist") n = (n + queue.length) % queue.length;
+    else if (n < 0 || n >= queue.length) return;
+    playTrack(queue[n], null, true);
   }
 
   function seek(seconds) {
@@ -190,6 +245,18 @@
 
   function onEnded() {
     if (mode !== "track") return;
+    if (repeat === "one") {
+      try { audio.currentTime = 0; } catch (e) { /* 아직 시크 불가 */ }
+      safePlay();
+      emit();
+      return;
+    }
+    if (repeat === "artist" && queue.length) {
+      const i = queue.indexOf(trackId);
+      const n = i < 0 || i >= queue.length - 1 ? 0 : i + 1;
+      playTrack(queue[n], null, true);
+      return;
+    }
     const i = queue.indexOf(trackId);
     if (i >= 0 && i < queue.length - 1) {
       playTrack(queue[i + 1], queue);
@@ -216,6 +283,7 @@
       trackId: trackId,
       track: track,
       queue: queue.slice(),
+      repeat: repeat,
       paused: audio.paused,
       currentTime: audio.currentTime || 0,
       duration: duration || 0,
@@ -233,6 +301,8 @@
     pauseAll: pauseAll,
     next: function () { step(1); },
     prev: function () { step(-1); },
+    setRepeat: setRepeat,
+    setContextArtist: setContextArtist,
     seek: seek,
     setBgmVolume: setBgmVolume,
     getState: getState,

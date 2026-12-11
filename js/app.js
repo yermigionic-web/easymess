@@ -248,15 +248,18 @@
     }
     if (route.screen === "intro") {
       showScreen("intro");
+      Bus.setContextArtist(null);
       return;
     }
     if (route.screen === "gate") {
       showScreen("gate");
+      Bus.setContextArtist(null);
       return;
     }
     if (route.screen === "blog") {
       ensureBlog();
       showScreen("blog");
+      Bus.setContextArtist(null);
       requestAnimationFrame(function () { window.scrollTo(0, state.blogScroll); });
       return;
     }
@@ -266,6 +269,7 @@
     }
     renderArtist(route.id);
     showScreen("artist");
+    Bus.setContextArtist(route.id);
   }
 
   function wait(ms) {
@@ -848,8 +852,15 @@
     $("#p-dur").textContent = fmt(snap.duration);
     const q = snap.queue;
     const index = q.indexOf(snap.trackId);
-    $("#p-prev").disabled = index <= 0;
-    $("#p-next").disabled = index < 0 || index >= q.length - 1;
+    const wrap = snap.repeat === "artist" && q.length > 0;
+    $("#p-prev").disabled = !wrap && index <= 0;
+    $("#p-next").disabled = !wrap && (index < 0 || index >= q.length - 1);
+    ["one", "artist"].forEach(function (mode) {
+      const btn = $("#p-repeat-" + mode);
+      const on = snap.repeat === mode;
+      btn.classList.toggle("is-on", on);
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+    });
   }
 
   function onArtistBgm(snap) {
@@ -907,6 +918,8 @@
   $("#p-toggle").addEventListener("click", function () { Bus.toggleTrack(); });
   $("#p-prev").addEventListener("click", function () { Bus.prev(); });
   $("#p-next").addEventListener("click", function () { Bus.next(); });
+  $("#p-repeat-one").addEventListener("click", function () { Bus.setRepeat("one"); });
+  $("#p-repeat-artist").addEventListener("click", function () { Bus.setRepeat("artist"); });
   $("#p-lyric").addEventListener("click", openLyrics);
   $("#p-open").addEventListener("click", openLyrics);
   $("#lyrics-close").addEventListener("click", closeLyrics);
