@@ -239,7 +239,7 @@ window.HIPREST = {
   posts: [
     {
       id: "crew",
-      date: "2012.05.03 21:14",
+      date: "2011.05.03 21:14",
       title: "방가방가~!! 드뎌 7명 완전체 결성 완료★",
       image: "images/posts/01-crew.jpg",
       likes: 48,
@@ -257,7 +257,7 @@ window.HIPREST = {
     },
     {
       id: "sl00z",
-      date: "2012.05.19 19:08",
+      date: "2011.05.19 19:08",
       title: "자녹게에서 모셔온 울 막내 천재... 근데 지못미 ㅠㅠ",
       image: "images/posts/02-sl00z.jpg",
       likes: 36,
@@ -275,7 +275,7 @@ window.HIPREST = {
     },
     {
       id: "kay",
-      date: "2012.06.08 18:42",
+      date: "2011.06.08 18:42",
       title: "페북 스타에서 홍대 무대 씹어먹는 완소 에너지★",
       image: "images/posts/03-kay-kayo.jpg",
       likes: 29,
@@ -293,7 +293,7 @@ window.HIPREST = {
     },
     {
       id: "pillars",
-      date: "2012.07.14 02:11",
+      date: "2011.07.14 02:11",
       title: "울 크루 기둥 맏언니 라인!! 고생이 많다 얘들아 ㅠㅠ",
       image: "images/posts/04-jae-taphe.jpg",
       likes: 33,
@@ -311,7 +311,7 @@ window.HIPREST = {
     },
     {
       id: "jary",
-      date: "2012.08.02 23:40",
+      date: "2011.08.02 23:40",
       title: "10년 앞서가는 일렉트로 냉미녀... 근데 말 좀 예쁘게 하삼!!",
       image: "images/posts/05-jary-mane.jpg",
       likes: 27,
@@ -329,7 +329,7 @@ window.HIPREST = {
     },
     {
       id: "solbi",
-      date: "2012.08.25 16:05",
+      date: "2011.08.25 16:05",
       title: "4차원 몽환 너드 소녀 솔비의 마이웨이 세계★",
       image: "images/posts/06-m8bnot.jpg",
       likes: 22,
