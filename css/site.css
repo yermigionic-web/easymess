@@ -1476,8 +1476,10 @@ body.skin-bugs .eq i { background: var(--bugs); }
 .oneliner {
   margin: 0 0 10px;
   font-size: 14px;
-  line-height: 1.5;
-  letter-spacing: -0.05em;
+  line-height: 1.65;
+  letter-spacing: -0.03em;
+  word-break: keep-all;
+  overflow-wrap: break-word;
 }
 
 .fan-row { display: flex; align-items: center; gap: 10px; position: relative; }
