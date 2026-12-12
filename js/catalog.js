@@ -140,8 +140,8 @@ window.HIPREST = {
       members: ["taphe-plus", "jary-mane"],
       src: "songs/taphe+/오토파일럿 (AUTO-PILOT).mp3",
       duration: 220,
-      album: "",
-      year: "",
+      album: "Mix of Marilyn",
+      year: "2011",
     },
     {
       id: "gatling",
