@@ -149,8 +149,8 @@ window.HIPREST = {
       members: ["lil-kelly", "kay-kayo"],
       src: "songs/Lil Kelly/개틀링.mp3",
       duration: 196,
-      album: "",
-      year: "",
+      album: "EASY MESS Compilations vol.1",
+      year: "2011",
     },
     {
       id: "crosstalk",
