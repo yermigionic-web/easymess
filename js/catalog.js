@@ -150,7 +150,7 @@ window.HIPREST = {
       src: "songs/Lil Kelly/개틀링.mp3",
       duration: 196,
       album: "EASY MESS Compilations vol.1",
-      year: "2011",
+      year: "2012",
     },
     {
       id: "crosstalk",
